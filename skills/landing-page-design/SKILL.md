@@ -181,6 +181,7 @@ Every visual value must resolve through these rules instead of being invented ad
 **Copy rules**
 - No hyphens in text. Do not use `-` inside body copy, headings, or labels. Rewrite the phrase instead.
 - No orphaned words. A single word must never sit alone on the last line. Apply `text-wrap: balance` for headings and `text-wrap: pretty` for body copy.
+- Meaningful line breaks on all headings. Where a heading wraps across lines, break where the thought breaks — not where the box edge forces it. Read the copy aloud; cut the line where a speaker would pause. Never break mid-phrase or leave a dangling adjective. This applies to every heading on the page, not just the hero.
 
 **Type scale**
 
@@ -205,6 +206,19 @@ If an existing size does not land exactly on a step, snap it to the closest step
 | `text-9xl` | 128px (8rem) | 1 |
 
 Do not combine scale snapping with independently set custom line heights elsewhere in an audit. Tracking and line height may only be adjusted within the value the matched step already provides, so the two rules never fight each other.
+
+**Section heading width cap**
+
+Apply a max width to every section heading on the page, not just the hero. This prevents headings from stretching full-bleed on large screens, where a long line of large type becomes hard to scan.
+
+| Heading style | Max width |
+|---------------|-----------|
+| Heading 1 (hero only) | 680px — set in B5 |
+| Heading 2 | 680px |
+| Heading 3 | 640px |
+| Heading 4 and below | uncapped — they are small enough to be safe |
+
+Subheadings that sit directly under a section heading follow the same cap as that heading. Body copy inside a section is not capped here — use the layout's column width instead.
 
 **Text styles**
 
@@ -316,9 +330,8 @@ Use only these:
 This is the one place gradients are used, and only on text, never on the background.
 
 **Layout**
-- Heading and subheading both get a max width of 680px.
-- Read the heading copy and insert line breaks at meaningful points.
-- Never break a line in a way that cuts a phrase awkwardly or makes the sentence harder to read. Break where the thought breaks.
+- Heading and subheading both get a max width of 680px (see the full width table in B1).
+- Meaningful line breaks apply here as everywhere — per the B1 copy rule, break where the thought breaks.
 
 ---
 
