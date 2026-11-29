@@ -61,33 +61,49 @@ A scan hit is a candidate, not a verdict. Read the line before fixing it.
 
 A clean scan means no known slop pattern was found. It does not mean the design is good.
 
+## Skills
+
+This repo contains multiple skills. Each lives in its own folder under `skills/`.
+
+| Skill | Description |
+|-------|-------------|
+| *(root)* `SKILL.md` | **Frontend UI** — audit and fix existing interfaces so they stop looking AI-generated |
+| `skills/landing-page-design/` | **Landing Page Design** — full system for building high-converting landing pages from scratch |
+
+---
+
 ## Layout
 
 ```
-SKILL.md                 process, modes, scope rules, passes, hard rules, report format
+SKILL.md                            frontend UI skill — process, modes, scope rules, passes, hard rules
 references/
-  signs.md               audit list, who can detect each sign
-  tokens.md              spacing, radius, type scale, neutral ramps, easing, breakpoints
-  colour.md              colour system, states, themes, charts, accessibility, colour psychology
-  fonts.md               choosing fonts, Indic coverage, loading, licensing
-  motion.md              animation libraries by tier, mixing them by section, performance, reduced motion, recipes
-  section-plan.md        per-section layout, motion library, scoped theme and icons; what may vary
-  layouts.md             layout components: master-detail, split, case studies, timeline and more
-  icons.md               icon set choice, allowed extras, sizing, accessibility
-  quality.md             performance budget, accessibility, responsive, discoverability
-  india.md               Indian-market defaults
-  areas/                 dashboard, hero, skills-proof, pricing-proof
+  signs.md                          audit list, who can detect each sign
+  tokens.md                         spacing, radius, type scale, neutral ramps, easing, breakpoints
+  colour.md                         colour system, states, themes, charts, accessibility, colour psychology
+  fonts.md                          choosing fonts, Indic coverage, loading, licensing
+  motion.md                         animation libraries by tier, mixing them by section, performance, reduced motion, recipes
+  section-plan.md                   per-section layout, motion library, scoped theme and icons; what may vary
+  layouts.md                        layout components: master-detail, split, case studies, timeline and more
+  icons.md                          icon set choice, allowed extras, sizing, accessibility
+  quality.md                        performance budget, accessibility, responsive, discoverability
+  india.md                          Indian-market defaults
+  areas/                            dashboard, hero, skills-proof, pricing-proof
 examples/
-  security-section.html  a security portfolio section rebuilt with these rules
+  security-section.html             a security portfolio section rebuilt with these rules
 scripts/
-  slop-scan.mjs          static scan
-  audit-dom.mjs          rendered audit and screenshots
-  ramp.mjs               OKLCH colour ramp generator
+  slop-scan.mjs                     static scan
+  audit-dom.mjs                     rendered audit and screenshots
+  ramp.mjs                          OKLCH colour ramp generator
+skills/
+  landing-page-design/
+    SKILL.md                        intake, page structure, layout types, conversion rules, copywriting,
+                                    SEO/AEO, plus the full visual system (type, spacing, radius,
+                                    backgrounds, hero, icons, motion, states, ship checklist)
 ```
 
 ## Status
 
-Early draft. The three scripts were tested on small sample files (one deliberately sloppy, one clean, one copied from a real over-themed security section). One example section was rebuilt with the rules and passes both scanners. The skill itself has not yet been run against a range of real projects, so expect rules to change as it meets real pages. Font names, library licences and Indic font coverage were written from general knowledge and should be checked before you rely on them for client work.
+Early draft. The three scripts were tested on small sample files (one deliberately sloppy, one clean, one copied from a real over-themed security section). One example section was rebuilt with the rules and passes both scanners. The landing-page-design skill is a first draft and has not yet been run against a range of real campaigns. The frontend UI skill has not yet been run against a range of real projects. Expect rules to change as both skills meet real pages. Font names, library licences and Indic font coverage were written from general knowledge and should be checked before you rely on them for client work.
 
 ## Contributing
 
