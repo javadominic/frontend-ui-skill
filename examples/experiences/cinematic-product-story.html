@@ -136,8 +136,8 @@
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js"></script>
   <script>
     (() => {
       const story = document.querySelector("#story");
@@ -194,18 +194,30 @@
           .to(".camera-lens", { scale: 1, x: 0, duration: 1.1 }, 4.45)
           .to({}, { duration: .65 });
 
+        function scrollToChapter(index, behavior = "smooth") {
+          if (!activeTrigger) return;
+          const stops = [.04, .34, .62, .9];
+          window.scrollTo({ top: activeTrigger.start + (activeTrigger.end - activeTrigger.start) * stops[index], behavior });
+        }
         const onChapter = event => {
           if (!activeTrigger) return;
           event.preventDefault();
-          const stops = [.04, .34, .62, .9];
           const index = Number(event.currentTarget.dataset.chapter);
-          window.scrollTo({ top: activeTrigger.start + (activeTrigger.end - activeTrigger.start) * stops[index], behavior: "smooth" });
+          history.pushState(null, "", event.currentTarget.hash);
+          scrollToChapter(index);
+        };
+        const onHistory = () => {
+          const index = links.findIndex(link => link.hash === location.hash);
+          if (index >= 0) scrollToChapter(index, "auto");
         };
         links.forEach(link => link.addEventListener("click", onChapter));
+        window.addEventListener("popstate", onHistory);
+        onHistory();
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
         return () => {
           links.forEach(link => link.removeEventListener("click", onChapter));
+          window.removeEventListener("popstate", onHistory);
           activeTrigger = null;
           story.classList.remove("is-enhanced");
           gsap.set(copies, { clearProps: "all" });

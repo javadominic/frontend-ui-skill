@@ -4,7 +4,7 @@
 //   node audit-motion.mjs <url-or-file> [--out ./motion-audit] [--sample-ms 600]
 //     [--json] [--fail-on none|issues|errors]
 //
-// Uses document.getAnimations() and computed CSS. It cannot detect arbitrary rAF/JS motion.
+// Uses document.getAnimations(), computed CSS, rAF counts, and style mutations. Activity is not proof of visible motion.
 // Needs Playwright: npm i -D playwright && npx playwright install chromium
 
 import { execSync } from 'node:child_process';
@@ -90,6 +90,44 @@ async function loadChromium() {
     } catch { /* use the install error below */ }
     throw new Error('Playwright is not installed. Run: npm i -D playwright && npx playwright install chromium');
   }
+}
+
+// Additional candidates only: rAF and direct-style activity do not prove visible motion.
+function instrumentMotion() {
+  const state = { requested: 0, callbacks: 0, cancelled: 0, pending: 0, styleMutations: 0, observedElements: 0 };
+  const pending = new Set();
+  const request = globalThis.requestAnimationFrame?.bind(globalThis);
+  const cancel = globalThis.cancelAnimationFrame?.bind(globalThis);
+  if (request && cancel) {
+    globalThis.requestAnimationFrame = callback => {
+      let id;
+      state.requested++;
+      id = request(timestamp => {
+        pending.delete(id);
+        state.pending = pending.size;
+        state.callbacks++;
+        callback(timestamp);
+      });
+      pending.add(id);
+      state.pending = pending.size;
+      return id;
+    };
+    globalThis.cancelAnimationFrame = id => {
+      pending.delete(id);
+      state.pending = pending.size;
+      state.cancelled++;
+      cancel(id);
+    };
+  }
+  addEventListener('DOMContentLoaded', () => {
+    const observer = new MutationObserver(records => {
+      for (const record of records) if (record.type === 'attributes' && record.attributeName === 'style') state.styleMutations++;
+      state.observedElements = document.querySelectorAll('*').length;
+    });
+    observer.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['style'] });
+    globalThis.__auditMotionObserver = observer;
+  }, { once: true });
+  Object.defineProperty(globalThis, '__auditMotion', { value: state, configurable: true });
 }
 
 // Runs wholly in the page so animation identity and currentTime can be sampled twice.

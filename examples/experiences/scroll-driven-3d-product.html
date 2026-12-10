@@ -39,7 +39,7 @@
     .chapter { min-height:100svh; display:grid; align-content:center; padding:64px clamp(24px,5vw,72px); background:var(--bg); border-bottom:1px solid var(--line); }
     .chapter h2 { max-width:480px; margin:16px 0; font-size:clamp(32px,4vw,56px); line-height:1.04; font-weight:500; letter-spacing:-.04em; }
     .chapter p { max-width:470px; color:var(--muted); }
-    .chapter-still { display:none; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:24px; border-radius:12px; }
+    .chapter-still { display:none; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-bottom:24px; border-radius:12px; }
     .after { padding:96px clamp(20px,8vw,120px); }
     .after h2 { margin:0 0 16px; font-size:clamp(32px,5vw,64px); font-weight:500; letter-spacing:-.04em; }
     .after p { max-width:620px; color:var(--muted); }
@@ -101,7 +101,7 @@
     const chapters = [...root.querySelectorAll('[data-story-chapter]')];
     const links = [...root.querySelectorAll('[data-chapter-link]')];
     const staticButton = document.querySelector('[data-static]');
-    const qualityButton = document.querySelector('[data-quality]');
+    const qualityButton = document.querySelector('button[data-quality]');
     const retryButton = document.querySelector('[data-retry]');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let staticMode = reducedMotion.matches;
@@ -284,7 +284,7 @@
     function goTo(index) {
       const target = chapters[clamp(index,0,3)];
       target.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
-      history.replaceState(null,'',`#${target.id}`);
+      history.pushState(null,'',`#${target.id}`);
     }
     root.querySelectorAll('[data-previous]').forEach(button => button.addEventListener('click',() => goTo(active-1)));
     root.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click',() => goTo(active+1)));

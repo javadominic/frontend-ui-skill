@@ -42,10 +42,9 @@ if (check) {
 } else {
   const entries = [
     { source: 'export * from "three";', output: 'three/three.module.js' },
-    { source: 'export * from "three/webgpu";', output: 'three/three.webgpu.js', external: ['three', 'three/tsl'] },
-    { source: 'export * from "three/tsl";', output: 'three/tsl.js', external: ['three', 'three/webgpu'] },
-    { source: 'export { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";', output: 'three/addons/loaders/GLTFLoader.js', external: ['three'] },
-    { source: 'export { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";', output: 'three/addons/loaders/KTX2Loader.js', external: ['three'] }
+    { source: 'export * from "./node_modules/three/build/three.webgpu.js";', output: 'three/three.webgpu.js' },
+    { source: 'export { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";', output: 'three/addons/loaders/GLTFLoader.js', external: ['three'] },
+    { source: 'export { KTX2Loader } from "./node_modules/three/examples/jsm/loaders/KTX2Loader.js";', output: 'three/addons/loaders/KTX2Loader.js', external: ['three'] }
   ];
   for (const entry of entries) {
     const output = join(vendor, entry.output);
@@ -56,6 +55,7 @@ if (check) {
       legalComments: 'eof', external: entry.external || [], outfile: output
     });
   }
+  await writeFile(join(vendor, 'three/tsl.js'), 'export * from "./three.webgpu.js";\n');
   await mkdir(dirname(join(vendor, 'three/addons/libs/meshopt_decoder.module.js')), { recursive: true });
   await copyFile(join(root, 'node_modules/three/examples/jsm/libs/meshopt_decoder.module.js'), join(vendor, 'three/addons/libs/meshopt_decoder.module.js'));
   await mkdir(join(vendor, 'gsap'), { recursive: true });

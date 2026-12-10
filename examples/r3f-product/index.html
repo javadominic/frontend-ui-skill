@@ -5,9 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A production-like React Three Fiber story with optimized GLB assets and static chapter fallbacks.">
     <title>Aster modular lamp — R3F reference</title>
+    <style>
+      body{margin:0;background:#0e1114;color:#edf0eb;font:16px/1.55 system-ui,sans-serif}.static-baseline{max-width:900px;margin:auto;padding:48px 24px}.static-baseline h1{font-size:clamp(44px,8vw,88px);line-height:1;letter-spacing:-.05em}.static-baseline img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.static-baseline article{padding:32px 0;border-bottom:1px solid #323b3e}.static-baseline p{color:#abb4b4}.static-baseline a{color:#ffb65c;min-height:44px;display:inline-flex;align-items:center}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="static-baseline" data-static-baseline>
+        <small>Fictional product · static R3F baseline</small>
+        <h1>Aster is a lamp built in layers.</h1>
+        <p>The complete chapter story remains available before React or WebGL loads. Enable JavaScript for the enhanced camera experience.</p>
+        <a href="#details">Skip to product details</a>
+        <article id="lamp-base"><img src="./posters/aster-0.webp" width="1200" height="900" alt="Assembled Aster lamp"><h2>A weighted starting point.</h2><p>The base remains the visual anchor while the complete object is established.</p></article>
+        <article id="lamp-stem"><img src="./posters/aster-1.webp" width="1200" height="900" alt="Aster stem separating from the base" loading="lazy"><h2>The support separates from the base.</h2><p>The parts move apart along one axis to explain their construction.</p></article>
+        <article id="lamp-shade"><img src="./posters/aster-2.webp" width="1200" height="900" alt="Aster shade in a warmer composition" loading="lazy"><h2>Light and material become the focus.</h2><p>The camera reframes the shade and the material language changes.</p></article>
+        <article id="lamp-complete"><img src="./posters/aster-3.webp" width="1200" height="900" alt="Aster lamp reassembled" loading="lazy"><h2>The parts return to one composition.</h2><p>The story resolves into a complete lamp and releases into ordinary details.</p></article>
+        <article id="details"><h2>Ordinary product details follow.</h2><p>A production page would include verified dimensions, materials, pricing, and availability. This fictional demonstration makes no product claims.</p></article>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

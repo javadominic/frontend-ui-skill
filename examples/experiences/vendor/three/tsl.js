@@ -1,1 +1,1 @@
-export*from"three/tsl";
+export * from "./three.webgpu.js";

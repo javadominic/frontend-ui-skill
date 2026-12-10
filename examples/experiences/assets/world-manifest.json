@@ -1,0 +1,56 @@
+{
+  "title": "River Common",
+  "units": "normalized scene coordinates",
+  "chapters": [
+    {
+      "id": "chapter-ground",
+      "start": 0,
+      "end": 0.25,
+      "poster": "posters/river-0.webp",
+      "trees": 8
+    },
+    {
+      "id": "chapter-water",
+      "start": 0.25,
+      "end": 0.52,
+      "poster": "posters/river-1.webp",
+      "trees": 20
+    },
+    {
+      "id": "chapter-corridor",
+      "start": 0.52,
+      "end": 0.78,
+      "poster": "posters/river-2.webp",
+      "trees": 38
+    },
+    {
+      "id": "chapter-common",
+      "start": 0.78,
+      "end": 1,
+      "poster": "posters/river-3.webp",
+      "trees": 54
+    }
+  ],
+  "quality": {
+    "high": {
+      "dpr": 1.75,
+      "trees": 54,
+      "ambientStrokes": 7
+    },
+    "medium": {
+      "dpr": 1.5,
+      "trees": 42,
+      "ambientStrokes": 5
+    },
+    "low": {
+      "dpr": 1,
+      "trees": 24,
+      "ambientStrokes": 3
+    },
+    "static": {
+      "dpr": 1,
+      "trees": 54,
+      "ambientStrokes": 0
+    }
+  }
+}

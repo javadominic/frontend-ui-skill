@@ -105,6 +105,27 @@ for (let chapter = 0; chapter < 4; chapter++) {
   await sharp(Buffer.from(lampSvg(chapter))).webp({ quality: 86 }).toFile(join(posters, `aster-${chapter}.webp`));
 }
 
+const riverSvg = chapter => {
+  const growth = chapter / 3;
+  const trees = Array.from({ length: 8 + chapter * 6 }, (_, index) => {
+    const x = 90 + (index * 137) % 1020, y = 480 + (index * 67) % 210;
+    const size = 18 + (index % 5) * 7;
+    return `<path d="M${x} ${y}v-${size * 2}" stroke="#343c29" stroke-width="${Math.max(4,size/4)}"/><circle cx="${x}" cy="${y-size*2}" r="${size}" fill="${index%2?'#6e8b50':'#93a85e'}"/>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="${chapter<2?'#263027':'#19302d'}"/><path d="M0 520 260 390 540 475 850 330 1200 470V900H0Z" fill="${chapter<2?'#536044':'#2c533b'}"/><path d="M590 900C450 650 830 700 650 480S760 280 700 100" fill="none" stroke="#719295" stroke-width="${95+chapter*12}" stroke-linecap="round"/>${trees}<text x="36" y="864" fill="#eff0df" font-family="system-ui,sans-serif" font-size="20">River Common · static chapter ${chapter+1} · ${Math.round(growth*100)}% corridor growth</text></svg>`;
+};
+for (let chapter = 0; chapter < 4; chapter++) await sharp(Buffer.from(riverSvg(chapter))).webp({ quality: 84 }).toFile(join(posters, `river-${chapter}.webp`));
+await writeFile(join(assets, 'world-manifest.json'), `${JSON.stringify({
+  title: 'River Common', units: 'normalized scene coordinates',
+  chapters: [
+    { id: 'chapter-ground', start: 0, end: .25, poster: 'posters/river-0.webp', trees: 8 },
+    { id: 'chapter-water', start: .25, end: .52, poster: 'posters/river-1.webp', trees: 20 },
+    { id: 'chapter-corridor', start: .52, end: .78, poster: 'posters/river-2.webp', trees: 38 },
+    { id: 'chapter-common', start: .78, end: 1, poster: 'posters/river-3.webp', trees: 54 }
+  ],
+  quality: { high: { dpr: 1.75, trees: 54, ambientStrokes: 7 }, medium: { dpr: 1.5, trees: 42, ambientStrokes: 5 }, low: { dpr: 1, trees: 24, ambientStrokes: 3 }, static: { dpr: 1, trees: 54, ambientStrokes: 0 } }
+}, null, 2)}\n`);
+
 const cameraSvg = (progress, width, height) => {
   const portrait = height > width;
   const lensScale = 1 + Math.sin(progress * Math.PI) * .34;

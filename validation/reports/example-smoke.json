@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-12-10T16:20:46.120Z",
+  "browser": "Chromium (Playwright)",
+  "reports": [
+    {
+      "name": "cinematic",
+      "path": "/examples/experiences/cinematic-product-story.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Morrow field camera — cinematic story reference",
+        "status": null,
+        "rendererState": null,
+        "ready": false,
+        "canvases": 0,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 0
+      },
+      "midpoint": {
+        "status": null,
+        "chapter": null,
+        "quality": null,
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "three-product",
+      "path": "/examples/experiences/scroll-driven-3d-product.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Aster modular lamp — Three.js production reference",
+        "status": "Interactive GLB ready · medium quality · 480 triangles",
+        "rendererState": "ready",
+        "ready": "true",
+        "canvases": 1,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 4
+      },
+      "midpoint": {
+        "status": "Interactive GLB ready · medium quality · 480 triangles",
+        "chapter": "lamp-stem",
+        "quality": "medium",
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "continuous-world",
+      "path": "/examples/experiences/continuous-immersive-world.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "River Common — continuous world reference",
+        "status": null,
+        "rendererState": null,
+        "ready": true,
+        "canvases": 1,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 0
+      },
+      "midpoint": {
+        "status": null,
+        "chapter": null,
+        "quality": null,
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "frame-sequence",
+      "path": "/examples/experiences/frame-sequence-story.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Morrow field camera — frame-sequence reference",
+        "status": "Frame 1 of 24; 1 decoded frame retained.",
+        "rendererState": null,
+        "ready": "true",
+        "canvases": 1,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 4
+      },
+      "midpoint": {
+        "status": "Frame 11 of 24; 5 decoded frames retained.",
+        "chapter": "frame-optics",
+        "quality": "medium",
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "micro-interactions",
+      "path": "/examples/experiences/micro-interactions.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Interaction language reference",
+        "status": null,
+        "rendererState": null,
+        "ready": false,
+        "canvases": 0,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 0
+      },
+      "midpoint": {
+        "status": null,
+        "chapter": null,
+        "quality": null,
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "advanced-material-lab",
+      "path": "/examples/experiences/advanced-material-lab.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Aster material lab — advanced experience reference",
+        "status": "Amber linen · webgl · medium quality",
+        "rendererState": "ready",
+        "ready": "true",
+        "canvases": 1,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 0
+      },
+      "midpoint": {
+        "status": "Amber linen · webgl · medium quality",
+        "chapter": null,
+        "quality": "medium",
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "r3f-product",
+      "path": "/examples/r3f-product/dist/index.html",
+      "httpStatus": 200,
+      "initial": {
+        "title": "Aster modular lamp — R3F reference",
+        "status": "Interactive GLB ready · medium quality",
+        "rendererState": "ready",
+        "ready": "true",
+        "canvases": 1,
+        "brokenImages": [],
+        "overflow": false,
+        "chapters": 4
+      },
+      "midpoint": {
+        "status": "Interactive GLB ready · medium quality",
+        "chapter": "lamp-stem",
+        "quality": "medium",
+        "overflow": false
+      },
+      "pageErrors": [],
+      "requestFailures": []
+    }
+  ],
+  "totals": {
+    "examples": 7,
+    "pageErrors": 0,
+    "requestFailures": 0,
+    "brokenImages": 0
+  }
+}

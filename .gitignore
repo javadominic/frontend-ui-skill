@@ -1,4 +1,11 @@
-.DS_Store
 node_modules/
-dist/
-
+test-results/
+playwright-report/
+.DS_Store
+*.log
+audit/
+experience-audit/
+motion-audit/
+performance-audit/
+webgl-audit/
+story-capture/

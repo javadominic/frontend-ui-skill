@@ -23,7 +23,6 @@
     "validate": "npm run vendor:check && npm run assets:verify && npm run build && npm run test:chromium && npm run audit:examples"
   },
   "dependencies": {
-    "@react-three/drei": "9.122.0",
     "@react-three/fiber": "8.18.0",
     "gsap": "3.13.0",
     "react": "18.3.1",

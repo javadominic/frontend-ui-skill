@@ -38,7 +38,7 @@
     .chapter { min-height:100svh; display:grid; align-content:center; padding:64px clamp(24px,5vw,64px); background:var(--bg); }
     .chapter h2 { margin:14px 0; font-size:clamp(32px,4vw,56px); line-height:1.04; font-weight:500; letter-spacing:-.04em; }
     .chapter p { color:var(--muted); }
-    .chapter-still { display:none; width:100%; aspect-ratio:540/760; object-fit:cover; margin-bottom:24px; border-radius:12px; }
+    .chapter-still { display:none; width:100%; height:auto; aspect-ratio:540/760; object-fit:cover; margin-bottom:24px; border-radius:12px; }
     .chapter-controls { display:flex; gap:8px; margin-top:20px; }
     .after a { color:var(--accent); }
     @media (max-width:767px) {
@@ -106,7 +106,7 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const portrait = matchMedia('(max-width: 767px)');
     const staticButton = document.querySelector('[data-static]');
-    const qualityButton = document.querySelector('[data-quality]');
+    const qualityButton = document.querySelector('button[data-quality]');
     let staticMode = reducedMotion.matches;
     let active = 0;
     let currentFrame = 0;
@@ -117,9 +117,12 @@
     const chapterFrames = [0,8,16,23];
     const count = 24;
     const frameUrl = index => `./assets/frame-story/${portrait.matches ? 'portrait' : 'desktop'}/frame-${String(index).padStart(2,'0')}.webp`;
+    const failedFrames = new Set();
+    root.dataset.assetError = 'false';
     const cache = createFrameCache({
       limit: 6,
       onError(index, error) {
+        failedFrames.add(index);
         root.dataset.assetError = 'true';
         status.textContent = `Frame ${index + 1} could not load. Showing the nearest available composition.`;
         console.warn('Frame fallback:', error.message);
@@ -157,9 +160,10 @@
       if (image) drawImage(image);
       const loaded = await cache.load(currentFrame, frameUrl(currentFrame));
       if (loaded && !disposed) {
-        root.dataset.assetError = 'false';
         drawImage(loaded);
-        status.textContent = `Frame ${currentFrame + 1} of ${count}; ${cache.stats().cached} decoded frame${cache.stats().cached === 1 ? '' : 's'} retained.`;
+        status.textContent = failedFrames.size
+          ? `${failedFrames.size} frame${failedFrames.size === 1 ? '' : 's'} unavailable. Showing the nearest available composition; ${cache.stats().cached} decoded frames retained.`
+          : `Frame ${currentFrame + 1} of ${count}; ${cache.stats().cached} decoded frame${cache.stats().cached === 1 ? '' : 's'} retained.`;
         visual.dataset.ready = 'true';
         markExperience('experience:interactive');
       }
@@ -232,11 +236,10 @@
     function goTo(index) {
       const target = chapters[clamp(index,0,3)];
       target.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
-      history.replaceState(null,'',`#${target.id}`);
+      history.pushState(null,'',`#${target.id}`);
     }
     root.querySelectorAll('[data-previous]').forEach(button => button.addEventListener('click',() => goTo(active-1)));
     root.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click',() => goTo(active+1)));
-    links.forEach(link => link.addEventListener('click',() => history.replaceState(null,'',link.hash)));
     staticButton.addEventListener('click',() => setStatic(!staticMode));
     qualityButton.addEventListener('click',() => {
       if (quality.manual && lowQuality) quality.useAutomatic();
