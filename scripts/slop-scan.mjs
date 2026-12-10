@@ -11,11 +11,16 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, relative } from 'node:path';
 
 const argv = process.argv.slice(2);
+const usage = 'usage: node slop-scan.mjs <path> [...] [--json] [--fail-on high|medium|none]';
 const flag = (n) => argv.includes(`--${n}`);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i > -1 ? argv[i + 1] : d; };
+if (flag('help')) {
+  console.log(usage);
+  process.exit(0);
+}
 const paths = argv.filter((a, i) => !a.startsWith('--') && !(argv[i - 1] || '').startsWith('--fail-on'));
 if (!paths.length) {
-  console.error('usage: node slop-scan.mjs <path> [...] [--json] [--fail-on high|medium|none]');
+  console.error(usage);
   process.exit(2);
 }
 

@@ -40,14 +40,19 @@
     .after p { max-width:620px; color:var(--muted); }
     .after a { color:var(--accent); }
     @media (max-width:767px) {
-      .story { display:block; }
-      .visual { height:52svh; min-height:340px; }
-      .chapter { min-height:78svh; padding-top:20svh; }
+      .story { display:grid; grid-template-columns:minmax(0,1fr); }
+      .visual { grid-column:1; grid-row:1; height:52svh; min-height:340px; }
+      .chapters { grid-column:1; grid-row:1; }
+      .chapter { min-height:100svh; padding:calc(52svh + 32px) clamp(24px,5vw,72px) 64px; background:transparent; }
     }
     @media (prefers-reduced-motion:reduce) {
       #scene-canvas { transition:none; }
       .visual { position:relative; }
       .chapter { min-height:0; }
+    }
+    @media (max-width:767px) and (prefers-reduced-motion:reduce) {
+      .story { display:block; }
+      .chapter { padding:48px clamp(24px,5vw,72px); background:var(--bg); }
     }
   </style>
 </head>

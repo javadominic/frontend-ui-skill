@@ -12,10 +12,15 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2);
+const usage = 'usage: node audit-dom.mjs <url-or-file> [--out dir] [--selector css] [--json]';
+if (argv.includes('--help')) {
+  console.log(usage);
+  process.exit(0);
+}
 const target = argv.find((a) => !a.startsWith('--') && !['--out', '--selector'].includes(argv[argv.indexOf(a) - 1]));
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i > -1 ? argv[i + 1] : d; };
 if (!target) {
-  console.error('usage: node audit-dom.mjs <url-or-file> [--out dir] [--selector css] [--json]');
+  console.error(usage);
   process.exit(2);
 }
 const outDir = resolve(opt('out', './ui-audit'));
@@ -156,9 +161,12 @@ for (const w of WIDTHS) {
   // keyboard focus visibility on the first few interactive elements
   const focusable = await page.$$(selector ? `${selector} a[href], ${selector} button` : 'a[href], button');
   let missing = 0, checked = 0;
-  for (const el of focusable.slice(0, 8)) {
+  for (const el of focusable) {
+    if (checked >= 8) break;
+    if (!await el.isVisible() || await el.evaluate((n) => n.disabled)) continue;
     await el.focus();
     const visible = await el.evaluate((n) => {
+      if (document.activeElement !== n) return false;
       const cs = getComputedStyle(n);
       return (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || /rgba?\([^)]*\)\s+\d+px/.test(cs.boxShadow);
     });

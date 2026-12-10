@@ -1,114 +1,189 @@
 # Frontend UI skill
 
-A skill for AI coding assistants that stops generated interfaces from looking generated. It finds the usual slop (glowing gradients, emoji icons, shouting copy, arbitrary spacing, looping motion), fixes it in a fixed order, and pushes the result toward a screen that only your product could have.
+A skill for AI coding assistants that stops generated interfaces from looking generated—and now gives them a disciplined way to become immersive. It covers conventional UI craft plus 3D product stories, continuous scroll-driven worlds, cinematic media, micro-interactions and experience verification.
 
-It works on a whole page or on one area you name: a dashboard, a hero, a skills and projects section, a pricing block, a single component.
-
-Built for web frontends: HTML, React, Next.js, Tailwind. Includes defaults for Indian-market client sites (rupee formatting, Indic scripts, WhatsApp and call actions), which you can ignore for other markets.
+Built for web frontends: HTML, React, Next.js, Tailwind, GSAP, Motion, Three.js/R3F, OGL, Canvas and related tools. Includes defaults for Indian-market client sites, which can be ignored for other markets.
 
 ## What it does
 
-- **Three modes:** audit (report only), fix (edit existing UI), generate (build new UI with the same rules).
-- **Scope lock:** change only the chosen area, inherit the page's existing tokens first, check the seam with neighbouring sections afterwards.
-- **Section plan:** each section gets its own layout and its own animation library, so one project can mix GSAP, Motion, OGL, Lottie and plain CSS safely. Colour, fonts and the icon set stay global, with scoped section themes for variety.
-- **Nine ordered passes:** copy, spacing, colour, type, icons, layout, components, one visual moment, motion.
-- **Scripts that find slop without judgment:** a source scanner (including theme-costume patterns and two animation libraries in one file), a rendered-page audit (contrast, tap targets, fonts, focus rings, looping animation, screenshots at 375, 768 and 1440 px) and an OKLCH colour ramp generator.
-- **Reference rules** for colour (including colour psychology), fonts and licensing, animation libraries and component recipes, a layout component catalog, performance and accessibility gates, and config-driven structure.
-- **Theme discipline:** a terminal, security or retro flavour lives in one layer. No SNAKE_CASE labels, `//` prefixes, all-monospace pages, blinking cursors or self-assigned status badges.
-- **Hard rules:** never invent testimonials, logos, metrics or prices; always handle reduced motion; keep content in config.
+- **Four modes:** audit, fix, generate and Experience. Experience mode adds narrative architecture, shared runtime ownership, adaptive fallbacks and temporal testing.
+- **Two design profiles:** quiet, consistent interface chrome plus an approved immersive scene profile for narrative colour, materials, shaders, ambient motion and physics.
+- **Scope lock:** change only the chosen area in a scoped fix, inherit the page's tokens first and check neighbouring seams afterwards.
+- **Nine ordered passes:** copy, spacing, colour, type, icons, layout, components, visual system and motion.
+- **Experience blueprint:** primary input, narrative arc, signature transformation, mobile interpretation, reduced-motion storyboard, low-power path, skip/exit and asset budgets.
+- **One continuous runtime:** one authoritative progress source, chapter state, renderer lifecycle and cleanup owner for continuous scenes. Independent UI sections can still use different libraries.
+- **Source and rendered audits:** conventional slop/quality checks plus forward/backward story checkpoints, reduced-motion comparison, WebGL failure/context loss and performance evidence.
+- **Reference implementations:** cinematic DOM story, scroll-driven 3D product, continuous canvas world and interaction-language lab.
+- **External-resource workflow:** adapt selected prompts, components and templates from curated catalogs without skipping license, provenance, accessibility or performance review.
+- **Hard rules:** no invented proof, important content remains semantic HTML, reduced motion is designed, persistent motion can be paused and content/theme live in config.
 
 ## Install
 
 **Claude Code:** copy this folder into `~/.claude/skills/frontend-ui-skill/` (all projects) or `.claude/skills/frontend-ui-skill/` inside a project.
 
-**Claude.ai:** upload the packaged `.skill` file in your skills settings.
+**Claude.ai:** upload the packaged `.skill` file in skills settings.
 
-**Other agents that read `SKILL.md` folders:** place the folder where that tool looks for skills. The scripts need only Node.js 18 or newer.
+**Other agents that read `SKILL.md` folders:** place the folder where that tool looks for skills. Source scripts need Node.js 18 or newer; rendered experience audits also need Playwright.
 
 ## Use it
 
-Ask in plain words. Examples:
+Ask in plain words:
 
 - `Audit the hero on my landing page. Don't change anything.`
 - `Fix only the dashboard. Keep the rest of the page as it is.`
-- `Redo my skills and projects section so it shows real proof.`
 - `Build a pricing section for a small Pune phone repair shop.`
+- `Create a 3D scroll-driven product story with a lightweight mobile version.`
+- `Redesign this portfolio as a continuous cinematic world, but keep the project proof and contact path.`
+- `Use this React Bits component as a starting point, then adapt it to our tokens and check reduced motion.`
 - `This looks AI-generated. Clean it up.`
+
+For a large experiential build, the first deliverable is the experience blueprint and runtime plan, not a stack of animation libraries.
+
+## Experience modules
+
+`references/experiences/` contains:
+
+| File | Purpose |
+|---|---|
+| `narrative.md` | Experience mode, interface/immersive profiles, blueprint and story beats |
+| `architecture.md` | Progress ownership, scene/DOM synchronization, lifecycle, navigation and cleanup |
+| `scroll-stories.md` | Scene compositions, GSAP lifecycle, pinning, mobile re-composition and native CSS timelines |
+| `3d-scenes.md` | Scene art direction, GLB/KTX2 pipeline, camera progress, R3F rules, failure and WebGPU enhancement |
+| `shaders-and-canvas.md` | OGL/Pixi/raw canvas integration, shader discipline, fallbacks and disposal |
+| `media-and-frame-sequences.md` | Pre-rendered cinematic sequences, decoded-memory budgets and video-scrubbing cautions |
+| `micro-interactions.md` | Motion layers, pointer/focus/touch parity, springs, gestures and interruption |
+| `sound.md` | Explicit opt-in, reactive audio, mute/visibility behavior and transcripts |
+| `loading-and-transitions.md` | Honest progress, poster continuity, scene/route transitions and failure states |
+| `adaptive-quality.md` | Asset/frame/GPU budgets, quality tiers, render scheduling and measurement conditions |
+| `accessibility.md` | Semantic equivalents, story controls, input parity, focus, scene contrast and static storyboards |
+| `verification.md` | Temporal evidence, forward/backward testing, failure injection and report format |
+| `resources.md` | Curated external resources, selection, licensing, provenance and adaptation gates |
+
+## Component and template resources
+
+The resource module currently covers:
+
+- [SceneAI](https://sceneai.art) for prompt and art-direction starting points
+- [21st.dev](https://21st.dev) for React/Tailwind/shadcn components and templates
+- [Uiverse](https://uiverse.io) for small community UI elements
+- [React Bits](https://reactbits.dev) for animated React source and micro-interactions
+- [SMARTDUKE Studio](https://smartduke.studio) for GSAP/Three.js/Canvas motion templates
+- [Footer Design](https://www.footer.design) and [Navbar Gallery](https://www.navbar.gallery) for structural inspiration
+
+Use one primary template and at most one supporting interaction reference. Record the exact item and license, inspect the installed diff, adapt it to the project's tokens and runtime, then run the same audits as new code. Galleries are inspiration, not source-code licenses.
 
 ## Scripts
 
+Static and conventional rendered checks:
+
 ```bash
-# 1. Static scan of source files (no dependencies)
+# Source scan (no dependencies)
 node scripts/slop-scan.mjs src/ --fail-on high
 
-# 2. Rendered audit, one area or the whole page (needs Playwright)
+# Conventional DOM audit and screenshots
 npm i -D playwright && npx playwright install chromium
-node scripts/audit-dom.mjs http://localhost:3000 --selector "#dashboard" --out ./audit
+node scripts/audit-dom.mjs http://localhost:3000 --selector "#dashboard" --out ./audit/dom
 
-# 3. Generate a neutral or accent colour ramp as CSS variables
+# Generate a neutral or accent colour ramp
 node scripts/ramp.mjs --name graphite --hue 260 --chroma 0.006
 ```
 
-A scan hit is a candidate, not a verdict. Read the line before fixing it.
+Experience checks (checkpoints are percentages from 0 to 100):
 
-## What it can and cannot catch
+```bash
+# Temporal screenshots and metadata
+node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story \
+  --widths 375,1440 --checkpoints 0,25,50,75,100
+node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story-reduced --reduced-motion
 
-| Who can detect it | Examples |
-|---|---|
-| Code | gradient text, emoji in UI, `transition-all`, looping animation, off-grid spacing, low contrast, small tap targets, missing alt text, missing reduced-motion handling |
-| A model looking at a screenshot | everything centered and stacked, equal cards everywhere, two same-size charts, decoration with no meaning |
-| Only a human | taste, brand voice, whether the colours fit the audience |
+# Forward/backward scroll and DOM heuristics
+node scripts/audit-experience.mjs http://localhost:3000 --out ./audit/experience --json
 
-A clean scan means no known slop pattern was found. It does not mean the design is good.
+# Normal versus reduced-motion CSS/WAAPI evidence
+node scripts/audit-motion.mjs http://localhost:3000 --json
+
+# Canvas/WebGL inventory, unavailable-WebGL fallback and opt-in context-loss simulation
+node scripts/audit-webgl.mjs http://localhost:3000 --json
+node scripts/audit-webgl.mjs http://localhost:3000 --disable-webgl --json
+node scripts/audit-webgl.mjs http://localhost:3000 --simulate-context-loss --json
+
+# Assets, long tasks, synthetic interaction and lab frame intervals
+node scripts/audit-performance.mjs http://localhost:3000 --json
+```
+
+Every script supports `--help`; audit scripts that support `--fail-on` default to reporting rather than failing. A scan hit is a candidate, not a verdict. Read the line and the rendered state before changing it.
+
+The scripts do **not** prove narrative quality, arbitrary rAF stillness, canvas contrast, real-device GPU performance or field INP. Use recordings/frame strips, keyboard and touch testing, browser performance tools and real devices where possible.
+
+## Reference builds
+
+Serve the repository and open `examples/experiences/index.html`:
+
+```bash
+python3 -m http.server 8080
+```
+
+- `cinematic-product-story.html`: GSAP pinned DOM/SVG chapters and static fallbacks
+- `scroll-driven-3d-product.html`: dynamic Three.js enhancement, camera keyframes and demand rendering
+- `continuous-immersive-world.html`: persistent canvas, shared progress, ambient pause and adaptive quality
+- `micro-interactions.html`: pointer/focus parity, native swipe controls and interruptible hold
+
+The examples use fictional content and procedural visuals. Some load GSAP or Three.js from jsDelivr; their semantic/static baselines remain if the enhancement fails.
 
 ## Skills
 
-This repo contains multiple skills. Each lives in its own folder under `skills/`.
+This repo contains multiple skills. Each lives in its own folder under `skills/` (plus the root `SKILL.md`).
 
 | Skill | Description |
 |-------|-------------|
-| *(root)* `SKILL.md` | **Frontend UI** — audit and fix existing interfaces so they stop looking AI-generated |
+| *(root)* `SKILL.md` | **Frontend UI** — audit, fix, generate, and build immersive web experiences |
 | `skills/landing-page-design/` | **Landing Page Design** — full system for building high-converting landing pages from scratch |
-
----
 
 ## Layout
 
-```
-SKILL.md                            frontend UI skill — process, modes, scope rules, passes, hard rules
+```text
+SKILL.md                    modes, profiles, process, passes, hard rules and report format
 references/
-  signs.md                          audit list, who can detect each sign
-  tokens.md                         spacing, radius, type scale, neutral ramps, easing, breakpoints
-  colour.md                         colour system, states, themes, charts, accessibility, colour psychology
-  fonts.md                          choosing fonts, Indic coverage, loading, licensing
-  motion.md                         animation libraries by tier, mixing them by section, performance, reduced motion, recipes
-  section-plan.md                   per-section layout, motion library, scoped theme and icons; what may vary
-  layouts.md                        layout components: master-detail, split, case studies, timeline and more
-  icons.md                          icon set choice, allowed extras, sizing, accessibility
-  quality.md                        performance budget, accessibility, responsive, discoverability
-  india.md                          Indian-market defaults
-  areas/                            dashboard, hero, skills-proof, pricing-proof
+  signs.md                  conventional slop audit list
+  tokens.md                 spacing, radius, type, ramps, UI and scene motion tokens
+  colour.md                 colour systems and states
+  fonts.md                  font choice, loading, scripts and licensing
+  motion.md                 library boundaries, motion layers, UI recipes and reduced motion
+  section-plan.md           section/chapter choices and global consistency
+  layouts.md                conventional layout catalog
+  quality.md                Core Web Vitals, accessibility, responsive and config gates
+  india.md                  Indian-market defaults
+  areas/                    dashboard, hero, skills-proof and pricing-proof
+  experiences/              narrative, runtime, scene, interaction and verification modules
 examples/
-  security-section.html             a security portfolio section rebuilt with these rules
+  security-section.html     conventional section rebuild
+  experiences/              temporal and interaction reference builds
 scripts/
-  slop-scan.mjs                     static scan
-  audit-dom.mjs                     rendered audit and screenshots
-  ramp.mjs                          OKLCH colour ramp generator
+  slop-scan.mjs             static source candidates
+  audit-dom.mjs             conventional rendered checks
+  audit-experience.mjs      forward/backward scroll checkpoints
+  audit-motion.mjs          reduced-motion comparison
+  audit-webgl.mjs           WebGL/failure/context-loss evidence
+  audit-performance.mjs     asset/long-task/frame-time evidence
+  capture-story.mjs         temporal screenshots and metadata
+  ramp.mjs                  OKLCH colour ramp generator
 skills/
   landing-page-design/
-    SKILL.md                        intake, page structure, layout types, conversion rules, copywriting,
-                                    SEO/AEO, plus the full visual system (type, spacing, radius,
-                                    backgrounds, hero, icons, motion, states, ship checklist)
+    SKILL.md                intake, page structure, layout types, conversion rules, copywriting,
+                            SEO/AEO, plus the full visual system (type, spacing, radius,
+                            backgrounds, hero, icons, motion, states, ship checklist)
 ```
 
 ## Status
 
-Early draft. The three scripts were tested on small sample files (one deliberately sloppy, one clean, one copied from a real over-themed security section). One example section was rebuilt with the rules and passes both scanners. The landing-page-design skill is a first draft and has not yet been run against a range of real campaigns. The frontend UI skill has not yet been run against a range of real projects. Expect rules to change as both skills meet real pages. Font names, library licences and Indic font coverage were written from general knowledge and should be checked before you rely on them for client work.
+Expanded draft. The original scripts were tested on small samples. The new experience scripts have received Node.js syntax and CLI help checks; reference builds and live-browser coverage should be checked in the target environment before relying on them for client work. Library licenses, external-resource terms, font coverage and browser APIs must be verified at the time of use.
+
+A clean scan means no known pattern was found, not that the design or experience is good. Only the owner can judge taste, brand voice and audience fit.
 
 ## Contributing
 
-Open an issue with a screenshot of the slop it missed, or of a good design it wrongly flagged.
+Add a screenshot, temporal capture or reproducible fixture for a slop pattern the skill missed, a good design it wrongly flagged, or a lifecycle/fallback case the scripts could not detect.
 
 ## Credits and license
 
-Add credits for any work this skill draws on, and the license, here before publishing.
+Add credits for work this skill draws on and the repository license before publishing. External resources retain their own authors, notices and terms; see `references/experiences/resources.md`.
