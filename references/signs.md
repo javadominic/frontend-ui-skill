@@ -100,8 +100,8 @@ Contents: Colour · Surfaces · Icons and emoji · Copy · Type · Spacing · La
 
 | Sign | Who | Fix |
 |---|---|---|
-| Looping pulse, ping, bounce, float, shimmer, breathing glow | Code | Remove unless the thing is live. |
-| `transition-all`, bouncy springs, `hover:scale` on cards | Code | Name properties. Hover changes colour or surface. |
+| Generic looping pulse, ping, bounce, float, shimmer or breathing glow | Code | Remove unless the thing is live or an approved ambient scene. Persistent ambient motion needs pause, reduced-motion and performance handling. |
+| `transition-all`, uncontrolled bouncy springs, `hover:scale` on ordinary cards | Code | Name properties. Ordinary hover changes colour or surface; a documented scene/component physics vocabulary is a contextual exception. |
 | Animating width, height, top, left, margin | Code | Transform and opacity. |
 | Animation driven by scroll listeners | Code | ScrollTrigger, CSS scroll timeline, IntersectionObserver. |
 | Every element flies in from a different side | Eyes | One entrance, short fade and rise, small stagger. |

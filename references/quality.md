@@ -19,9 +19,11 @@ How the design stays inside them:
 - The hero image is the likely LCP element. AVIF or WebP, sized for the viewport (`srcset`), `fetchpriority="high"`, never lazy-loaded, ideally under about 150 KB.
 - Every image has `width` and `height` (or `aspect-ratio`) so nothing jumps. In Next.js use `next/image`.
 - Fonts are self-hosted, subset and preloaded (see `fonts.md`).
-- Animation libraries, 3D and heavy canvases load after the first screen.
-- Do not animate layout. Do not run animation with no stop condition.
+- Animation libraries, 3D and heavy canvases below the first screen load near intent. A scene-led hero may enhance above the fold only after usable HTML and a correctly sized poster, with dynamic import and failure handling.
+- Do not animate layout. Do not run animation with no stop condition. Persistent ambient scenes pause off-screen/hidden and have a user control.
 - Check the page weight in the network panel, and test with CPU slowed 4x and a mid-tier network profile.
+
+For immersive work, also set first-scene bytes, model/texture/media budgets, DPR and quality tiers, p95/p99 frame-time targets, long-task limits and renderer/resource cleanup rules. Use `experiences/adaptive-quality.md` and `experiences/verification.md`. Average desktop FPS and green LCP alone do not prove a smooth mobile experience.
 
 ## Accessibility
 
@@ -85,8 +87,9 @@ Before reporting:
 4. Tab through the area with the keyboard.
 5. Reduced motion on: nothing loops, nothing slides.
 6. Run the whole-screen tests at the end of `signs.md`.
+7. For an experience, run the applicable temporal checks: `capture-story.mjs`, `audit-experience.mjs`, `audit-motion.mjs`, `audit-webgl.mjs` and `audit-performance.mjs`. Inspect forward/backward chapters, resize and refresh mid-story, touch/keyboard, reduced motion, no WebGL and asset failure. Follow `experiences/verification.md`.
 
-If the app cannot be run or rendered, say so, and say which checks were not done.
+If the app cannot be run or rendered, say so, and say which checks were not done. Scripts are heuristics: arbitrary rAF motion, canvas contrast, GPU cost and narrative quality still need manual or engine-specific inspection.
 
 ## Honest limits
 

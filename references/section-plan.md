@@ -6,7 +6,9 @@ Contents: The plan · What may vary per section · What stays global · Scoped s
 
 ## The plan
 
-Before building, write one row per section (or per area in a scoped run). Keep it in the report.
+In Experience mode, first complete `experiences/narrative.md` and `experiences/architecture.md`. The chapter plan below maps the shared story into implementation; it does not give every chapter an independent renderer or scroll controller.
+
+Before building, write one row per section, chapter or scoped area. Keep it in the report.
 
 | Section | Job | Layout (`layouts.md`) | Motion (library, recipe) | Section theme | Icons | Moment |
 |---|---|---|---|---|---|---|
@@ -16,7 +18,7 @@ Before building, write one row per section (or per area in a scoped run). Keep i
 - **Motion:** the library and the recipe from `motion.md`, or "CSS only", or "none". Say why when it is not CSS.
 - **Section theme:** "default" or the scoped override (see below).
 - **Icons:** which set, or "none".
-- **Moment:** the one memorable thing in this section, if it has one. Most sections have none. The page has one or two in total.
+- **Moment:** the memorable thing in this section or the narrative beat in this chapter. Most ordinary sections have none. A normal page has one or two dominant moments; an experience may have several small beats serving one signature transformation.
 
 Do not give every section a different treatment. Three or four distinct treatments across a page read as designed. Eight read as a collage.
 
@@ -24,7 +26,7 @@ Do not give every section a different treatment. Three or four distinct treatmen
 
 | Thing | May vary per section | Limit |
 |---|---|---|
-| Animation library | Yes. OGL in one section, GSAP in another, Motion in app UI, CSS elsewhere | One animator per element. Shared easing and durations. Lazy-load heavy ones. See `motion.md`. |
+| Animation library | Yes for independent sections. OGL in one, GSAP in another, Motion in app UI, CSS elsewhere | One animator per element. A continuous story has one orchestrator/progress source and one renderer lifecycle. Shared timing language; lazy-load heavy code. See `motion.md` and `experiences/architecture.md`. |
 | Layout | Yes | Each from `layouts.md`, for a content reason |
 | Surface mode | Yes. A dark band on a light page, or the reverse | Defined as a scoped theme, same neutral ramp family |
 | Colour inside the moment | Yes. A chart, rendered object or image may be rich | Each colour means something. Stays inside the product's world. |
@@ -106,4 +108,5 @@ Three libraries or fewer, and the heavy ones are absent because nothing needed t
 - Heavy libraries are lazy-loaded in their own section.
 - Only allowed things vary between sections. Global items are identical on every section.
 - Scoped themes pass contrast.
-- The page has at most two moments.
+- An ordinary page has at most two dominant moments. An experience instead has one signature transformation, with every chapter beat mapped to it.
+- A continuous experience names its progress owner, renderer owner, chapter state, quality tiers and cleanup in the runtime plan.

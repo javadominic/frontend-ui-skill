@@ -52,9 +52,9 @@ const RULES = [
     msg: 'Coloured translucent border. Use a hairline from the ramp.' },
 
   // motion
-  { id: 'loop-animation', sev: 'high', area: 'motion',
+  { id: 'loop-animation', sev: 'medium', area: 'motion',
     re: /\banimate-(?:pulse|ping|bounce|spin)\b|animation(?:-iteration-count)?\s*:[^;]*\binfinite\b|\brepeat\s*:\s*(?:Infinity|-1)\b|\brepeatType\s*:/,
-    msg: 'Looping animation. Keep it only where the thing is live (spinner while loading, a real status).' },
+    msg: 'Looping animation. Keep only for a real status or an approved ambient scene with pause, reduced-motion and performance handling.' },
   { id: 'transition-all', sev: 'high', area: 'motion',
     re: /\btransition-all\b|transition\s*:\s*all\b/,
     msg: 'transition-all. Name the properties (transition-colors, transform, opacity).' },

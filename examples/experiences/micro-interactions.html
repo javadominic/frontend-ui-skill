@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reference for interruptible pointer, focus, touch and keyboard micro-interactions.">
+  <title>Interaction language reference</title>
+  <style>
+    :root { color-scheme:dark; --bg:#111114; --surface:#1b1b20; --hover:#25252c; --text:#f1eff5; --muted:#b7b3bf; --line:#3a3842; --accent:#efbb75; --ease:cubic-bezier(.22,1,.36,1); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,sans-serif; }
+    button,a { font:inherit; }
+    a { color:inherit; }
+    button:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    main { width:min(1120px,100% - 40px); margin:0 auto; padding:72px 0 96px; }
+    header { min-height:60svh; display:grid; align-content:center; }
+    small { color:var(--accent); }
+    h1,h2,p { margin-top:0; }
+    h1 { max-width:850px; margin:16px 0 24px; font-size:clamp(44px,7vw,88px); line-height:.98; font-weight:500; letter-spacing:-.05em; }
+    header p { max-width:650px; color:var(--muted); font-size:18px; }
+    section { padding:64px 0; border-top:1px solid var(--line); }
+    section > h2 { margin-bottom:12px; font-size:clamp(28px,4vw,44px); font-weight:500; letter-spacing:-.03em; }
+    section > p { max-width:650px; color:var(--muted); }
+    .magnetic-wrap { display:inline-block; padding:20px; }
+    .magnetic { min-height:52px; padding:0 24px; border:1px solid var(--accent); border-radius:9px; background:transparent; color:var(--accent); cursor:pointer; transform:translate(var(--mx,0),var(--my,0)); transition:transform 180ms var(--ease),background-color 120ms var(--ease); }
+    .magnetic:hover,.magnetic:focus-visible { background:#2b241c; }
+    .magnetic:active { scale:.98; }
+    .project-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.8fr); gap:48px; margin-top:32px; }
+    .projects { display:grid; border-top:1px solid var(--line); }
+    .project { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; min-height:72px; padding:16px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+    .project span { color:var(--muted); font-size:14px; }
+    .project:hover,.project:focus-visible { color:var(--accent); }
+    .preview { min-height:300px; display:grid; align-content:end; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--surface); overflow:hidden; }
+    .preview-shape { width:120px; height:120px; margin:auto; border:12px solid var(--accent); border-radius:50%; transform:rotate(-12deg); }
+    .preview p { margin:24px 0 0; color:var(--muted); }
+    .carousel-controls { display:flex; gap:8px; margin:24px 0 16px; }
+    .carousel-controls button { min-width:48px; min-height:48px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--text); cursor:pointer; }
+    .carousel-controls button:hover { background:var(--hover); }
+    .carousel { display:grid; grid-auto-flow:column; grid-auto-columns:min(72%,360px); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:16px; }
+    .slide { min-height:240px; display:grid; align-content:end; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--surface); scroll-snap-align:start; }
+    .slide h3 { margin:0 0 8px; font-weight:500; }
+    .slide p { margin:0; color:var(--muted); }
+    .hold { position:relative; min-height:52px; min-width:240px; margin-top:24px; padding:0 20px; border:1px solid var(--accent); border-radius:8px; background:transparent; color:var(--accent); overflow:hidden; cursor:pointer; }
+    .hold::before { content:""; position:absolute; inset:0; background:#3a2e20; transform:scaleX(var(--hold,0)); transform-origin:left; }
+    .hold span { position:relative; }
+    .status { min-height:28px; margin-top:16px; color:var(--muted); }
+    @media (pointer:coarse) { .magnetic { transform:none; } }
+    @media (max-width:767px) {
+      main { width:min(100% - 32px,1120px); padding-top:40px; }
+      .project-layout { grid-template-columns:1fr; gap:24px; }
+      .preview { min-height:220px; }
+      .carousel { grid-auto-columns:86%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .magnetic { transform:none; transition:background-color 120ms linear; }
+      .preview { transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>Fictional interaction laboratory</small>
+      <h1>One physical language. Several ways to operate it.</h1>
+      <p>This reference keeps actions semantic and makes pointer, touch, keyboard and reduced-motion behavior part of the same component contract.</p>
+    </header>
+
+    <section aria-labelledby="pointer-title">
+      <small>01 · Bounded pointer response</small>
+      <h2 id="pointer-title">The target stays where the visitor expects it.</h2>
+      <p>Only the visual button moves, by a small clamped amount, on fine pointers. Focus and pressed states do not depend on pointer position.</p>
+      <div class="magnetic-wrap"><button class="magnetic" type="button" data-magnetic>Preview the object</button></div>
+      <p class="status" data-magnetic-status role="status"></p>
+    </section>
+
+    <section aria-labelledby="preview-title">
+      <small>02 · Hover and focus parity</small>
+      <h2 id="preview-title">The preview follows intent, not just a mouse.</h2>
+      <p>Project names remain visible. Hovering or keyboard-focusing a link updates the same decorative preview.</p>
+      <div class="project-layout">
+        <div class="projects">
+          <a class="project" href="#details" data-preview="Circular study" data-description="A focusable preview for the circular material study.">Circular material study <span>Material</span></a>
+          <a class="project" href="#details" data-preview="Layered study" data-description="A focusable preview for the layered construction study.">Layered construction study <span>Structure</span></a>
+          <a class="project" href="#details" data-preview="Field study" data-description="A focusable preview for the field composition study.">Field composition study <span>Composition</span></a>
+        </div>
+        <div class="preview" data-preview-panel aria-hidden="true">
+          <div class="preview-shape" data-preview-shape></div>
+          <p data-preview-copy>Circular study · pointer or keyboard focus updates this panel</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="gesture-title">
+      <small>03 · Native swipe plus explicit controls</small>
+      <h2 id="gesture-title">A carousel without gesture capture.</h2>
+      <p>Touch uses native overflow and scroll snap. Buttons provide an explicit alternative, and the browser owns horizontal scrolling.</p>
+      <div class="carousel-controls" aria-label="Carousel controls">
+        <button type="button" data-previous aria-label="Previous study">←</button>
+        <button type="button" data-next aria-label="Next study">→</button>
+      </div>
+      <div class="carousel" data-carousel tabindex="0" aria-label="Interaction studies">
+        <article class="slide"><h3>Rest</h3><p>A complete initial state with no hidden controls.</p></article>
+        <article class="slide"><h3>Anticipation</h3><p>A small response confirms the intended direction.</p></article>
+        <article class="slide"><h3>Active</h3><p>The visitor remains in control of the gesture.</p></article>
+        <article class="slide"><h3>Resolved</h3><p>The final state remains readable and operable.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="hold-title" id="details">
+      <small>04 · Interruptible hold</small>
+      <h2 id="hold-title">A reversible demonstration, not a destructive action.</h2>
+      <p>Hold with a pointer, Space or Enter to complete the safe demonstration. Releasing early cancels it. Reduced motion replaces the hold with ordinary activation.</p>
+      <button class="hold" type="button" data-hold><span>Hold to run the demo</span></button>
+      <p class="status" data-hold-status role="status" aria-live="polite">Ready</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = matchMedia("(pointer: fine)");
+      const magnetic = document.querySelector("[data-magnetic]");
+      const magneticStatus = document.querySelector("[data-magnetic-status]");
+      let magneticFrame = 0;
+      let magneticRect = null;
+      let mx = 0, my = 0;
+
+      function paintMagnetic() {
+        magneticFrame = 0;
+        magnetic.style.setProperty("--mx", `${mx}px`);
+        magnetic.style.setProperty("--my", `${my}px`);
+      }
+      function queueMagnetic() { if (!magneticFrame) magneticFrame = requestAnimationFrame(paintMagnetic); }
+      magnetic.addEventListener("pointerenter", event => {
+        if (motion.matches || !finePointer.matches) return;
+        magneticRect = magnetic.getBoundingClientRect();
+      });
+      magnetic.addEventListener("pointermove", event => {
+        if (!magneticRect || motion.matches || !finePointer.matches) return;
+        mx = Math.max(-6, Math.min(6, (event.clientX - magneticRect.left - magneticRect.width / 2) * .12));
+        my = Math.max(-4, Math.min(4, (event.clientY - magneticRect.top - magneticRect.height / 2) * .12));
+        queueMagnetic();
+      });
+      function resetMagnetic() { magneticRect = null; mx = 0; my = 0; queueMagnetic(); }
+      magnetic.addEventListener("pointerleave", resetMagnetic);
+      magnetic.addEventListener("pointercancel", resetMagnetic);
+      magnetic.addEventListener("click", () => { magneticStatus.textContent = "Preview action activated"; });
+
+      const previewCopy = document.querySelector("[data-preview-copy]");
+      const previewShape = document.querySelector("[data-preview-shape]");
+      const projects = [...document.querySelectorAll("[data-preview]")];
+      function showPreview(link) {
+        previewCopy.textContent = link.dataset.description;
+        const index = projects.indexOf(link);
+        const rotations = [-12, 45, 0];
+        const radii = ["50%", "12px", "4px 48px 4px 48px"];
+        if (motion.matches) {
+          previewShape.style.transform = `rotate(${rotations[index]}deg)`;
+          previewShape.style.borderRadius = radii[index];
+        } else {
+          previewShape.animate([
+            { transform: `rotate(${rotations[index]}deg) scale(.88)`, borderRadius: radii[index] },
+            { transform: `rotate(${rotations[index]}deg) scale(1)`, borderRadius: radii[index] }
+          ], { duration: 240, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+        }
+      }
+      projects.forEach(link => {
+        link.addEventListener("pointerenter", () => showPreview(link));
+        link.addEventListener("focus", () => showPreview(link));
+      });
+
+      const carousel = document.querySelector("[data-carousel]");
+      function moveCarousel(direction) {
+        const amount = carousel.querySelector(".slide").getBoundingClientRect().width + 16;
+        carousel.scrollBy({ left: direction * amount, behavior: motion.matches ? "auto" : "smooth" });
+      }
+      document.querySelector("[data-previous]").addEventListener("click", () => moveCarousel(-1));
+      document.querySelector("[data-next]").addEventListener("click", () => moveCarousel(1));
+
+      const hold = document.querySelector("[data-hold]");
+      const holdLabel = hold.querySelector("span");
+      const holdStatus = document.querySelector("[data-hold-status]");
+      let holdFrame = 0, holdStart = 0, holding = false;
+      function cancelHold() {
+        holding = false;
+        cancelAnimationFrame(holdFrame);
+        hold.style.setProperty("--hold", 0);
+        hold.removeAttribute("aria-busy");
+        if (!motion.matches) holdStatus.textContent = "Cancelled safely";
+      }
+      function commitHold() {
+        holding = false;
+        hold.style.setProperty("--hold", 0);
+        hold.removeAttribute("aria-busy");
+        holdStatus.textContent = "Demo completed";
+      }
+      function holdTick(now) {
+        if (!holding) return;
+        const progress = Math.min(1, (now - holdStart) / 700);
+        hold.style.setProperty("--hold", progress);
+        if (progress < 1) holdFrame = requestAnimationFrame(holdTick);
+        else commitHold();
+      }
+      function startHold() {
+        if (motion.matches) { commitHold(); return; }
+        if (holding) return;
+        holding = true;
+        holdStart = performance.now();
+        hold.setAttribute("aria-busy", "true");
+        holdStatus.textContent = "Holding";
+        holdFrame = requestAnimationFrame(holdTick);
+      }
+      hold.addEventListener("pointerdown", event => {
+        if (event.button !== 0 || motion.matches) return;
+        hold.setPointerCapture(event.pointerId);
+        startHold();
+      });
+      hold.addEventListener("pointerup", () => { if (!motion.matches && holding) cancelHold(); });
+      hold.addEventListener("pointercancel", () => { if (holding) cancelHold(); });
+      hold.addEventListener("keydown", event => {
+        if ((event.key === " " || event.key === "Enter") && !event.repeat && !motion.matches) {
+          event.preventDefault(); startHold();
+        }
+      });
+      hold.addEventListener("keyup", event => {
+        if ((event.key === " " || event.key === "Enter") && !motion.matches && holding) cancelHold();
+      });
+      hold.addEventListener("click", () => { if (motion.matches) commitHold(); });
+      motion.addEventListener("change", () => {
+        cancelHold();
+        resetMagnetic();
+        holdLabel.textContent = motion.matches ? "Run the demo" : "Hold to run the demo";
+        holdStatus.textContent = "Ready";
+      });
+      if (motion.matches) holdLabel.textContent = "Run the demo";
+    })();
+  </script>
+</body>
+</html>

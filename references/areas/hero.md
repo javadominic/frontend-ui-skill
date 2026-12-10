@@ -40,7 +40,9 @@ Everything stacks in reading order. The headline drops to the mobile size from `
 
 ## Motion
 
-At most one entrance on load: a short fade and rise for the headline and support text with a small stagger. A subtle parallax on the scene image is optional and off for reduced motion. No looping motion in the hero.
+For an ordinary hero, use at most one entrance on load: a short fade and rise for the headline and support text with a small stagger. A subtle parallax on the scene image is optional and off for reduced motion.
+
+An approved immersive hero may include a meaningful ambient scene, 3D subject or camera transition. Keep HTML and the primary action usable before enhancement, show a matched poster, cap rendering quality, and provide a static reduced-motion composition. Persistent ambient motion needs a visible pause/play control; no generic pulse, float or particle wallpaper. See `../experiences/loading-and-transitions.md`.
 
 ## Moments and signature
 

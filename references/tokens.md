@@ -122,15 +122,22 @@ Status colours (success, warning, error, info) carry meaning only, are toned dow
 
 ## Easing and durations
 
-One easing curve across a project, plus a few durations.
+Use one interface easing curve and a few durations for chrome. An approved experience may add one scene curve and one spring/physics vocabulary; these are narrative tokens, not per-component improvisation. Scrubbed story progress is normally linear while individual visual tracks may ease.
 
 ```css
---ease: cubic-bezier(0.22, 1, 0.36, 1); /* settles quickly, no overshoot */
+--ease: cubic-bezier(0.22, 1, 0.36, 1); /* interface: settles quickly, no overshoot */
 --dur-1: 120ms; /* hover, press, colour changes */
 --dur-2: 200ms; /* menus, tooltips, small enters */
 --dur-3: 320ms; /* panels, modals, page content enter */
---dur-4: 500ms; /* one hero entrance at most */
+--dur-4: 500ms; /* one ordinary hero entrance at most */
+
+/* Optional only in the approved immersive profile */
+--ease-scene: cubic-bezier(0.65, 0, 0.35, 1);
+--spring-stiffness: 180;
+--spring-damping: 24;
 ```
+
+Scene and spring values must be interruption-tested, disabled or made instant in reduced-motion mode, and excluded from dense reading/app UI. See `experiences/micro-interactions.md`.
 
 ## Breakpoints
 

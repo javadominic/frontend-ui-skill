@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional continuous canvas world with shared progress, adaptive quality and reduced-motion chapters.">
+  <title>River Common — continuous world reference</title>
+  <style>
+    :root { color-scheme:dark; --bg:#111814; --panel:#152019; --text:#eff0df; --muted:#bac3ad; --line:#3d4c3c; --accent:#d9e875; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,sans-serif; }
+    a,button { font:inherit; }
+    a { color:inherit; }
+    a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .skip { position:fixed; z-index:20; top:12px; left:12px; padding:12px 16px; background:var(--text); color:var(--bg); transform:translateY(-160%); }
+    .skip:focus { transform:none; }
+    .hero { min-height:85svh; display:grid; align-content:center; padding:80px clamp(20px,7vw,104px); }
+    .hero small,.chapter small { color:var(--accent); }
+    h1,h2,p { margin-top:0; }
+    h1 { max-width:900px; margin:16px 0 24px; font-size:clamp(48px,8vw,108px); line-height:.95; font-weight:500; letter-spacing:-.055em; }
+    .hero p { max-width:600px; color:var(--muted); font-size:18px; }
+    .hero a { width:max-content; min-height:48px; display:inline-flex; align-items:center; margin-top:20px; padding:0 18px; border:1px solid var(--accent); border-radius:8px; color:var(--accent); text-decoration:none; }
+    .controls { position:fixed; z-index:10; right:16px; bottom:16px; display:none; gap:8px; }
+    .controls.is-visible { display:flex; }
+    .controls button { min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); cursor:pointer; }
+    .world { position:relative; border-top:1px solid var(--line); }
+    .canvas-shell { position:sticky; top:0; height:100svh; overflow:hidden; background:#202a23; }
+    #world-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .poster { position:absolute; inset:0; display:grid; place-items:center; background:#202a23; }
+    .poster svg { width:100%; height:100%; }
+    .is-ready .poster { visibility:hidden; }
+    .chapter-nav { position:absolute; z-index:2; top:20px; left:20px; display:flex; flex-wrap:wrap; gap:8px; }
+    .chapter-nav a { min-height:44px; display:inline-flex; align-items:center; padding:0 12px; border-radius:8px; background:var(--panel); color:var(--muted); font-size:13px; text-decoration:none; }
+    .chapter-nav a[aria-current="step"] { color:var(--accent); outline:1px solid var(--accent); }
+    .chapters { position:relative; margin-top:-100svh; }
+    .chapter { min-height:110svh; display:grid; align-items:center; padding:96px clamp(20px,7vw,104px) 64px; }
+    .chapter article { max-width:560px; padding:28px; border-left:2px solid var(--accent); background:var(--panel); }
+    .chapter:nth-child(even) article { justify-self:end; }
+    .chapter h2 { margin:12px 0 16px; font-size:clamp(32px,5vw,64px); line-height:1.03; font-weight:500; letter-spacing:-.04em; }
+    .chapter p { margin-bottom:0; color:var(--muted); }
+    .after { position:relative; z-index:2; padding:96px clamp(20px,7vw,104px); background:var(--bg); }
+    .after h2 { font-size:clamp(32px,5vw,64px); font-weight:500; letter-spacing:-.04em; }
+    .after p { max-width:620px; color:var(--muted); }
+    .after a { color:var(--accent); }
+    @media (max-width:767px) {
+      .chapter { min-height:95svh; padding:80px 20px 40px; }
+      .chapter article,.chapter:nth-child(even) article { justify-self:start; padding:22px; }
+      .chapter-nav { right:12px; left:12px; }
+      .chapter-nav a { flex:1; justify-content:center; padding:0 8px; }
+      .controls { left:16px; right:16px; }
+      .controls button { flex:1; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#after-world">Skip the visual story</a>
+  <main>
+    <header class="hero">
+      <small>Fictional learning story · continuous canvas reference</small>
+      <h1>Follow one river through four states.</h1>
+      <p>River Common is a fictional visual explanation of a river corridor changing from exposed ground to a connected landscape. It uses one canvas, one progress source and native document scroll.</p>
+      <a href="#world">Enter the landscape</a>
+    </header>
+
+    <section class="world" id="world" aria-label="River corridor story">
+      <div class="canvas-shell" data-canvas-shell>
+        <div class="poster" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 0h1440v900H0z" fill="#263027"/>
+            <path d="M0 520 260 390l280 82 300-158 280 126 320-92v552H0Z" fill="#536044"/>
+            <path d="M620 900c-96-196 180-198 52-356-80-100 84-142 56-260" fill="none" stroke="#719295" stroke-width="100"/>
+          </svg>
+        </div>
+        <canvas id="world-canvas" aria-hidden="true"></canvas>
+        <nav class="chapter-nav" aria-label="Landscape chapters">
+          <a href="#chapter-ground" data-nav="0" aria-current="step">01 Ground</a>
+          <a href="#chapter-water" data-nav="1">02 Water</a>
+          <a href="#chapter-corridor" data-nav="2">03 Corridor</a>
+          <a href="#chapter-common" data-nav="3">04 Common</a>
+        </nav>
+      </div>
+      <div class="chapters">
+        <section class="chapter" id="chapter-ground"><article><small>01 · Ground</small><h2>Start with the exposed corridor.</h2><p>The opening composition establishes the river path and surrounding ground. Everything essential in this chapter remains HTML above the visual.</p></article></section>
+        <section class="chapter" id="chapter-water"><article><small>02 · Water</small><h2>Water becomes the connecting line.</h2><p>The channel strengthens as the visitor scrolls. Subtle ambient movement can be paused independently of scroll-driven chapter changes.</p></article></section>
+        <section class="chapter" id="chapter-corridor"><article><small>03 · Corridor</small><h2>Separate patches become a system.</h2><p>Trees and planted edges appear along one connected route. Their sequence is driven by the same progress value as the water and sky.</p></article></section>
+        <section class="chapter" id="chapter-common"><article><small>04 · Common</small><h2>The final landscape holds still.</h2><p>The story resolves into a complete composition. With reduced motion enabled, each chapter instead selects a static frame with no ambient loop.</p></article></section>
+      </div>
+    </section>
+
+    <section class="after" id="after-world" tabindex="-1">
+      <h2>Return to ordinary information.</h2>
+      <p>This fictional example makes no ecological or project claims. A real learning project would cite its sources and provide the underlying information in text.</p>
+      <p><a href="#world">Read the chapters again</a></p>
+    </section>
+  </main>
+
+  <div class="controls" data-controls aria-label="Visual controls">
+    <button type="button" data-pause aria-pressed="false">Pause ambient motion</button>
+    <button type="button" data-quality aria-pressed="false">Reduce visual quality</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (() => {
+      const canvas = document.querySelector("#world-canvas");
+      const shell = document.querySelector("[data-canvas-shell]");
+      const world = document.querySelector("#world");
+      const controls = document.querySelector("[data-controls]");
+      const pauseButton = document.querySelector("[data-pause]");
+      const qualityButton = document.querySelector("[data-quality]");
+      const links = [...document.querySelectorAll("[data-nav]")];
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const context = canvas.getContext("2d");
+      if (!context || !window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      let width = 1, height = 1, dpr = 1;
+      let target = 0, current = 0, frame = 0;
+      let visible = false, disposed = false, paused = false, lowQuality = false;
+      let ambientTime = 0, lastTime = 0;
+      const trees = Array.from({ length: 54 }, (_, i) => ({
+        x: ((i * 83) % 97) / 97,
+        y: .47 + (((i * 37) % 43) / 43) * .39,
+        size: 12 + (i % 7) * 3,
+        appears: .28 + (i / 54) * .56,
+        side: i % 2 ? 1 : -1
+      }));
+      const skyDry = [38, 48, 39], skyWet = [25, 48, 50];
+      const groundDry = [83, 96, 68], groundWet = [44, 83, 59];
+      const mix = (a, b, t) => Math.round(a + (b - a) * t);
+      const colour = (a, b, t) => `rgb(${mix(a[0],b[0],t)},${mix(a[1],b[1],t)},${mix(a[2],b[2],t)})`;
+      const clamp = value => Math.max(0, Math.min(1, value));
+
+      function chapterIndex(progress) { return progress < .25 ? 0 : progress < .52 ? 1 : progress < .78 ? 2 : 3; }
+      function markChapter(index) {
+        links.forEach((link, i) => i === index ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current"));
+      }
+
+      function draw(progress, time) {
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = colour(skyDry, skyWet, progress);
+        context.fillRect(0, 0, width, height);
+        context.fillStyle = colour(groundDry, groundWet, progress);
+        context.beginPath();
+        context.moveTo(0, height * .55);
+        context.bezierCurveTo(width * .25, height * .35, width * .55, height * .63, width, height * .38);
+        context.lineTo(width, height);
+        context.lineTo(0, height);
+        context.fill();
+
+        const riverWidth = Math.max(44, width * .075) * (1 + progress * .25);
+        context.strokeStyle = "#6f9da1";
+        context.lineWidth = riverWidth;
+        context.lineCap = "round";
+        context.beginPath();
+        context.moveTo(width * .46, -riverWidth);
+        context.bezierCurveTo(width * .68, height * .25, width * .29, height * .48, width * .51, height * .7);
+        context.bezierCurveTo(width * .63, height * .82, width * .42, height * .9, width * .4, height + riverWidth);
+        context.stroke();
+
+        if (!motion.matches && !paused) {
+          context.strokeStyle = "rgba(239,240,223,.35)";
+          context.lineWidth = 2;
+          for (let i = 0; i < (lowQuality ? 3 : 7); i++) {
+            const y = ((time * .025 + i * 127) % (height + 160)) - 80;
+            const x = width * .48 + Math.sin(y * .012) * width * .08;
+            context.beginPath(); context.moveTo(x - 18, y); context.lineTo(x + 18, y); context.stroke();
+          }
+        }
+
+        const count = lowQuality ? 24 : trees.length;
+        for (let i = 0; i < count; i++) {
+          const tree = trees[i];
+          const growth = clamp((progress - tree.appears) / .16);
+          if (!growth) continue;
+          const x = tree.x * width;
+          const y = tree.y * height;
+          const size = tree.size * growth * (width < 700 ? .8 : 1.25);
+          context.strokeStyle = "#343c29";
+          context.lineWidth = Math.max(1, size * .1);
+          context.beginPath(); context.moveTo(x, y); context.lineTo(x, y - size); context.stroke();
+          context.fillStyle = i % 3 ? "#6e8b50" : "#93a85e";
+          context.beginPath(); context.arc(x, y - size, size * .55, 0, Math.PI * 2); context.fill();
+        }
+
+        context.fillStyle = "rgba(239,240,223,.8)";
+        context.font = "12px system-ui";
+        context.fillText(`Chapter ${chapterIndex(progress) + 1} of 4`, 20, height - 24);
+      }
+
+      function tick(now) {
+        frame = 0;
+        if (disposed || !visible || document.hidden) return;
+        const delta = lastTime ? Math.min(40, now - lastTime) : 16;
+        lastTime = now;
+        if (motion.matches) current = chapterIndex(target) / 3;
+        else current += (target - current) * .12;
+        if (Math.abs(target - current) < .0005) current = target;
+        if (!paused && !motion.matches) ambientTime += delta;
+        draw(current, ambientTime);
+        markChapter(chapterIndex(target));
+        const settling = !motion.matches && Math.abs(target - current) > .0001;
+        if (settling || (!paused && !motion.matches)) requestTick();
+      }
+      function requestTick() { if (!frame && visible && !document.hidden && !disposed) frame = requestAnimationFrame(tick); }
+      function stopFrame() { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
+      function syncPlayback() {
+        controls.classList.toggle("is-visible", visible);
+        if (visible && !document.hidden) requestTick();
+        else stopFrame();
+      }
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(devicePixelRatio || 1, lowQuality ? 1 : 1.5);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        draw(current, ambientTime);
+      }
+
+      const trigger = ScrollTrigger.create({
+        trigger: world,
+        start: "top top",
+        end: "bottom bottom",
+        invalidateOnRefresh: true,
+        onUpdate(self) { target = self.progress; requestTick(); },
+        onRefresh(self) { target = self.progress; requestTick(); }
+      });
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(canvas);
+      const intersectionObserver = new IntersectionObserver(entries => {
+        visible = entries[0]?.isIntersecting ?? false;
+        syncPlayback();
+      });
+      intersectionObserver.observe(world);
+      const onVisibility = () => syncPlayback();
+      const onMotion = () => {
+        pauseButton.hidden = motion.matches;
+        stopFrame();
+        if (motion.matches) current = chapterIndex(target) / 3;
+        draw(current, ambientTime);
+        syncPlayback();
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+      motion.addEventListener("change", onMotion);
+
+      pauseButton.addEventListener("click", () => {
+        paused = !paused;
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.textContent = paused ? "Play ambient motion" : "Pause ambient motion";
+        stopFrame();
+        draw(current, ambientTime);
+        if (!paused) requestTick();
+      });
+      qualityButton.addEventListener("click", () => {
+        lowQuality = !lowQuality;
+        qualityButton.setAttribute("aria-pressed", String(lowQuality));
+        qualityButton.textContent = lowQuality ? "Use full visual quality" : "Reduce visual quality";
+        resize();
+        requestTick();
+      });
+
+      function dispose() {
+        disposed = true;
+        stopFrame();
+        trigger.kill();
+        resizeObserver.disconnect();
+        intersectionObserver.disconnect();
+        document.removeEventListener("visibilitychange", onVisibility);
+        motion.removeEventListener("change", onMotion);
+      }
+      window.addEventListener("pagehide", event => { if (!event.persisted) dispose(); }, { once: true });
+
+      pauseButton.hidden = motion.matches;
+      shell.classList.add("is-ready");
+      resize();
+      draw(0, 0);
+      ScrollTrigger.refresh();
+    })();
+  </script>
+</body>
+</html>

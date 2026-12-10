@@ -1,6 +1,6 @@
 # Motion
 
-Motion has two jobs: explain a change, and give one memorable moment. Anything else is decoration. This file covers which library to use, how to keep it fast, and how to respect users who turn motion off.
+Motion explains change, acknowledges input and, in an experiential page, carries a narrative or meaningful ambient world. Anything without an explanatory, narrative or brand reason is decoration. This file covers ordinary UI motion and library boundaries; use `experiences/narrative.md` and the other experience modules for continuous scenes.
 
 Contents: Choose the library · Mix libraries by section · What to animate · Performance rules · Reduced motion · Scroll patterns · Entrances · Component recipes · Banned patterns
 
@@ -25,8 +25,8 @@ Library licences and versions change. Before recommending a paid or plugin-gated
 |---|---|
 | Lottie | A designer already exported the animation (success, loading, empty state) |
 | Rive | State-driven character or interactive vector (a mascot that reacts to input) |
-| Three.js / React Three Fiber | The 3D object is the screen's one bright moment and is lazy-loaded |
-| OGL, PixiJS | The shader or 2D effect is the product (not a background) |
+| Three.js / React Three Fiber | Object, material, camera or spatial interaction carries the story; the scene is progressively enhanced and has a static equivalent |
+| OGL, PixiJS | The shader or 2D effect explains the subject or is itself the product, not anonymous wallpaper |
 | Lenis | A pinned storytelling page, never an app or dashboard |
 | Theatre.js | A scripted cinematic page with a designer editing the timeline |
 | Vivus, GSAP MorphSVG | Drawing or morphing an SVG that carries meaning |
@@ -62,16 +62,22 @@ Rules that make a mix safe:
 
 1. **One animator per element.** Never let two libraries animate the same element or the same property. Draw the boundary at the section or component.
 2. **No cross-measuring.** A library must not measure or change the layout of a region another library is animating (for example a Motion `layout` list inside a GSAP-pinned section).
-3. **Shared timing.** Use the same easing and durations everywhere so the product feels like one thing. The curve in `tokens.md` is `cubic-bezier(0.22, 1, 0.36, 1)`: pass it to Motion as `ease: [0.22, 1, 0.36, 1]`, to CSS and WAAPI as the variable, and to GSAP through a custom ease if that plugin is available, otherwise use the closest built-in ease (`power3.out`). Check which GSAP plugins are available under the current licence.
+3. **Shared timing language.** Use the same interface easing and durations for chrome. An experience may add one documented scene ease and one spring/physics vocabulary for expressive components; do not assign a new feel to every section. The UI curve in `tokens.md` is `cubic-bezier(0.22, 1, 0.36, 1)`: pass it to Motion as `ease: [0.22, 1, 0.36, 1]`, to CSS and WAAPI as the variable, and to GSAP through a custom ease if available, otherwise use the closest built-in ease (`power3.out`). Check which GSAP plugins are available under the current licence.
 4. **Lazy-load by section.** Heavy libraries (Three, OGL, Rive, Lottie) load with a dynamic import when their section nears the viewport, never in the first bundle.
 5. **Clean up.** Revert GSAP contexts and kill ScrollTriggers on unmount, dispose WebGL contexts, cancel any `requestAnimationFrame` loop, pause canvases off-screen.
 6. **Reduced motion in every library** (see below). A mix means several places to handle it, so list them in the section plan.
 7. **Say why.** Each library in the project has a one-line reason in the section plan. If two libraries can do a job, use the one already loaded.
 8. **Budget.** More than three animation libraries in one project needs a stated reason, because each one adds weight for visitors on mid-range phones.
 
+## Motion layers and continuous orchestration
+
+Budget four layers separately: **ambient** (a meaningful living world), **micro** (input feedback), **entrance** (establishing a view) and **narrative** (changing the scene or explanation). A hover response is not a major visual moment. Several micro-interactions may coexist when they share a language; several unrelated spectacles may not.
+
+Independent sections can own their animation libraries. A continuous canvas, camera or story instead needs one authoritative progress source, one chapter state and one renderer lifecycle. Use `experiences/architecture.md`; do not give each chapter a separate scroll and rendering controller.
+
 ## What to animate
 
-Keep motion that explains something:
+Keep motion that explains, acknowledges or carries the approved story:
 
 - Hover: colour or surface change, 120ms.
 - Press: scale to 0.98, 120ms.
@@ -83,8 +89,8 @@ Keep motion that explains something:
 
 ## Performance rules
 
-1. Animate `transform` and `opacity`. Never animate width, height, top, left, right, bottom, margin or padding.
-2. Paint-triggering properties (colour, border, gradient, filter) only on small isolated elements.
+1. Animate `transform` and `opacity` by default. Avoid width, height, top, left, right, bottom, margin and padding. The measured `grid-template-rows: 0fr` to `1fr` accordion recipe below is a limited exception; use it on small wrappers, not large scene layouts.
+2. Paint-triggering properties (colour, border, gradient, filter) only on small isolated interface elements. Scene shaders, lighting and materials follow the measured GPU budgets in `experiences/adaptive-quality.md`.
 3. Do not read layout and write layout in the same frame. Measure once, then animate with transform (the FLIP pattern).
 4. Do not drive animation from `scroll` events or `scrollY`. Use ScrollTrigger, CSS `animation-timeline: scroll()` or `view()`, or IntersectionObserver.
 5. Pause or stop animation when off-screen.
@@ -93,26 +99,28 @@ Keep motion that explains something:
 8. Blur in animation: 8px or less, one-shot, never on a large surface, never looping.
 9. Do not animate CSS variables that feed transform, opacity or position, and scope any animated variable locally.
 10. View Transitions only for navigation-level changes.
-11. Lazy-load heavy canvases and 3D scenes below the first screen.
+11. Lazy-load heavy canvases and 3D scenes below the first screen. A 3D/canvas hero may load above the fold only behind usable HTML and a correctly sized poster, with dynamic import, adaptive DPR, visibility pausing and a no-WebGL path.
 
-Many visitors to small-business sites are on mid-range Android phones on mobile data. Test motion there, or throttle the CPU 4x in DevTools.
+Many visitors to small-business sites are on mid-range Android phones on mobile data. Test motion there, or throttle the CPU 4x in DevTools. Core Web Vitals alone do not prove smooth scene playback; collect the frame, long-task and asset evidence in `experiences/verification.md`.
 
 ## Reduced motion
 
 Required on every project that animates. People with vestibular disorders can get sick from parallax and large movement. Replace movement with a fade or with nothing. Never remove the information the motion carried.
 
-CSS:
+CSS: default components to their complete readable state and opt into spatial motion. Do not use a blanket `0.01ms` reset for complex experiences; it can fire animation events and leaves camera/render loops unspecified. Non-spatial colour transitions may remain.
 
 ```css
+.reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
 }
 ```
+
+For a scroll/3D story, define a static frame or instant state per chapter, render once and stop the loop. Persistent ambient motion also needs a pause/play control for visitors who have not enabled reduced motion. See `experiences/accessibility.md`.
 
 Motion (React): wrap the app once.
 
@@ -140,14 +148,14 @@ Test it: turn the OS setting on and reload. `audit-dom.mjs` also reports anythin
 ## Scroll patterns
 
 - **Reveal on enter:** ScrollTrigger with `once: true`, or `animation-timeline: view()` with a fallback. Fade plus 12 to 24px rise. Stagger 40 to 80ms. Not every section.
-- **Pinned story:** ScrollTrigger `pin` with a scrubbed timeline. Only when the sequence is the product's story. Disable pinning on small screens or when reduced motion is on.
-- **Parallax:** a few pixels on one hero layer at most, off for reduced motion.
-- **Smooth scroll (Lenis):** opt-in, see above.
-- **Cleanup:** in React, create GSAP work in `useGSAP()` or `gsap.context()` and revert it on unmount.
+- **Pinned story:** ScrollTrigger `pin` with a scrubbed timeline only when the sequence is the product's story. Design enter, hold, transform and exit phases, chapter navigation, forward/backward behavior and refresh/resize handling. On small screens, re-author the composition: a shorter pin, static chapter frames, swipe/controls or ordinary reading. Reduced motion uses the static chapter storyboard. Full recipes are in `experiences/scroll-stories.md`.
+- **Parallax:** a few pixels on one ordinary hero layer at most, off for reduced motion. Larger spatial movement belongs to an approved scene with a vestibular-safe alternative.
+- **Smooth scroll (Lenis):** opt-in for an approved story, never required. Preserve native keyboard, anchors, touch and find-in-page, and use one shared update lifecycle.
+- **Cleanup:** in React, create GSAP work in `useGSAP()` or `gsap.context()` and revert it on unmount. Refresh after layout-changing fonts/assets; inspect pin spacers and document height after responsive teardown.
 
 ## Entrances
 
-At most one entrance on load: a short fade and rise for the main content with a small stagger, 320 to 500ms total feel. Elements do not fly in from different directions. Hero entrance is the only place 500ms is allowed.
+For ordinary pages, use at most one entrance on load: a short fade and rise for the main content with a small stagger, 320 to 500ms total feel. Elements do not fly in from different directions. Hero entrance is the only place 500ms is allowed. An approved cinematic scene may use its chapter timeline instead, while navigation and ordinary controls remain immediate.
 
 ## Component recipes
 
@@ -206,8 +214,10 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 **Shared-element selection in React.** With Motion, give the marker a `layoutId` inside the list and it animates between rows: `{selected && <motion.span layoutId="marker" className="marker" />}`. With GSAP use Flip: `Flip.getState(el)`, move it, then `Flip.from(state, { duration: 0.32, ease: "power3.out" })`.
 
-**Pick one moment per section.** A section gets the marker, or the stagger, or the reveal. Not all three plus a hover effect. Motion should help someone find the change, not decorate.
+**Pick one dominant motion idea per ordinary section.** A section may have quiet hover feedback plus a marker, stagger or reveal, but not several competing entrances. An experience chapter may combine ambient, micro and narrative layers only when they serve the same story and runtime. See `experiences/micro-interactions.md`.
 
-## Banned patterns
+## Default rejects and contextual exceptions
 
-Looping pulse, ping, bounce, float, shimmer on headings, breathing glow, tilt-on-hover cards, cursor-follower blobs, typewriter headlines, particle backgrounds, confetti outside a real success moment, `transition-all`, bouncy overshoot easing, `hover:scale` on cards.
+Avoid generic looping pulse, ping, bounce, float, shimmer on headings, breathing glow, tilt-on-hover cards, cursor-follower blobs, typewriter headlines, particle wallpaper, confetti outside a real success moment, `transition-all`, uncontrolled bouncy overshoot and `hover:scale` on ordinary cards.
+
+In Experience mode, an ambient system, local pointer-responsive object, spring or particle simulation may be appropriate when it expresses the product/world, has one owner, is input- and vestibular-safe, can be paused where persistent, meets the frame budget and has a static equivalent. Do not reintroduce the same effect as anonymous decoration under a different name.
