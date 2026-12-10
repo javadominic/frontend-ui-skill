@@ -174,16 +174,31 @@ for (const w of WIDTHS) {
   await ctx.close();
 }
 
-// reduced motion check: does anything still animate with the preference on?
+// Reduced-motion evidence: CSS infinite loops plus active spatial WAAPI/CSS animations.
+// Arbitrary rAF, WebGL and video need the dedicated experience audits and manual review.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'networkidle' }).catch(() => page.goto(url));
-  report.reducedMotionStillLooping = await page.evaluate(() =>
-    [...document.querySelectorAll('*')].filter((e) => {
+  report.reducedMotion = await page.evaluate(() => {
+    const spatial = /^(transform|translate|rotate|scale|top|right|bottom|left|inset|width|height|margin|padding|clipPath|offsetDistance)$/;
+    const activeSpatial = (typeof document.getAnimations === 'function' ? document.getAnimations() : []).filter(animation => {
+      if (!['running', 'pending'].includes(animation.playState)) return false;
+      try {
+        return animation.effect?.getKeyframes().some(frame => Object.keys(frame).some(key => spatial.test(key)));
+      } catch { return false; }
+    }).map(animation => ({
+      target: animation.effect?.target?.tagName?.toLowerCase() || null,
+      type: animation.constructor?.name || 'Animation',
+      playState: animation.playState
+    }));
+    const stillLooping = [...document.querySelectorAll('*')].filter((e) => {
       const c = getComputedStyle(e);
-      return c.animationName !== 'none' && c.animationIterationCount === 'infinite';
-    }).length);
+      return c.animationName !== 'none' && c.animationIterationCount === 'infinite' && c.animationPlayState !== 'paused';
+    }).length;
+    return { stillLooping, activeSpatial, arbitraryRafCanvasVideoChecked: false };
+  });
+  report.reducedMotionStillLooping = report.reducedMotion.stillLooping;
   await ctx.close();
 }
 await browser.close();
@@ -204,6 +219,7 @@ for (const w of WIDTHS) {
   if (r.focusRing && r.focusRing.missing) s.push(`${w}px: ${r.focusRing.missing}/${r.focusRing.checked} sampled controls show no focus ring`);
 }
 if (report.reducedMotionStillLooping) s.push(`reduced motion on: ${report.reducedMotionStillLooping} elements still loop`);
+if (report.reducedMotion?.activeSpatial.length) s.push(`reduced motion on: ${report.reducedMotion.activeSpatial.length} active spatial animations (WAAPI/CSS evidence)`);
 
 if (argv.includes('--json')) {
   console.log(JSON.stringify(report, null, 2));
@@ -211,4 +227,5 @@ if (argv.includes('--json')) {
   console.log(s.length ? s.join('\n') : 'No measurable problems found.');
   console.log(`\nScreenshots: ${outDir}/shot-375.png, shot-768.png, shot-1440.png`);
   console.log('Measured checks only. Look at the screenshots: hierarchy, taste and fit cannot be measured.');
+  console.log('Reduced-motion limitation: arbitrary rAF, WebGL and video need audit-motion plus manual scene checks.');
 }

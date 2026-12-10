@@ -45,7 +45,7 @@
     .after a { color:var(--accent); }
     @media (max-width:767px) {
       .chapter { min-height:95svh; padding:80px 20px 40px; }
-      .chapter article,.chapter:nth-child(even) article { justify-self:start; padding:22px; }
+      .chapter article,.chapter:nth-child(even) article { justify-self:start; padding:24px; }
       .chapter-nav { right:12px; left:12px; }
       .chapter-nav a { flex:1; justify-content:center; padding:0 8px; }
       .controls { left:16px; right:16px; }
@@ -249,21 +249,23 @@
       document.addEventListener("visibilitychange", onVisibility);
       motion.addEventListener("change", onMotion);
 
-      pauseButton.addEventListener("click", () => {
+      const onPause = () => {
         paused = !paused;
         pauseButton.setAttribute("aria-pressed", String(paused));
         pauseButton.textContent = paused ? "Play ambient motion" : "Pause ambient motion";
         stopFrame();
         draw(current, ambientTime);
         if (!paused) requestTick();
-      });
-      qualityButton.addEventListener("click", () => {
+      };
+      const onQuality = () => {
         lowQuality = !lowQuality;
         qualityButton.setAttribute("aria-pressed", String(lowQuality));
         qualityButton.textContent = lowQuality ? "Use full visual quality" : "Reduce visual quality";
         resize();
         requestTick();
-      });
+      };
+      pauseButton.addEventListener("click", onPause);
+      qualityButton.addEventListener("click", onQuality);
 
       function dispose() {
         disposed = true;
@@ -273,6 +275,8 @@
         intersectionObserver.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
         motion.removeEventListener("change", onMotion);
+        pauseButton.removeEventListener("click", onPause);
+        qualityButton.removeEventListener("click", onQuality);
       }
       window.addEventListener("pagehide", event => { if (!event.persisted) dispose(); }, { once: true });
 

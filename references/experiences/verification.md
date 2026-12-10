@@ -60,6 +60,7 @@ node scripts/audit-experience.mjs http://localhost:3000 --out ./audit/experience
 node scripts/audit-motion.mjs http://localhost:3000 --json
 node scripts/audit-webgl.mjs http://localhost:3000 --json
 node scripts/audit-webgl.mjs http://localhost:3000 --disable-webgl --json
+node scripts/audit-webgl.mjs http://localhost:3000 --simulate-context-loss --json
 node scripts/audit-performance.mjs http://localhost:3000 --json
 ```
 

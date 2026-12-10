@@ -103,6 +103,7 @@ function instrumentWebGL(disabled) {
     probing: false,
     calls: [],
     contexts: [],
+    contextRefs: [],
     events: [],
     droppedCalls: 0,
     nextCanvasId: 1,
@@ -126,12 +127,14 @@ function instrumentWebGL(disabled) {
     listened.add(canvas);
     for (const type of ['webglcontextlost', 'webglcontextrestored']) {
       canvas.addEventListener(type, (event) => {
-        record(state.events, {
-          type, canvasId, contextId, offscreen,
-          statusMessage: typeof event.statusMessage === 'string' ? event.statusMessage : null,
-          defaultPrevented: event.defaultPrevented,
-          at: +performance.now().toFixed(1),
-        });
+        const statusMessage = typeof event.statusMessage === 'string' ? event.statusMessage : null;
+        const at = +performance.now().toFixed(1);
+        // This instrumentation runs before application listeners. Record defaultPrevented
+        // after the event finishes so an application's preventDefault is represented.
+        queueMicrotask(() => record(state.events, {
+          type, canvasId, contextId, offscreen, statusMessage,
+          defaultPrevented: event.defaultPrevented, at,
+        }));
       });
       // Do not preventDefault: restoration behavior must remain the application's choice.
     }
@@ -176,13 +179,31 @@ function instrumentWebGL(disabled) {
           width: this.width, height: this.height,
           at: +performance.now().toFixed(1),
         });
-        if (webgl) listen(this, canvasId, contextId, offscreen);
+        if (webgl) {
+          state.contextRefs.push({ contextId, canvasId, context, source: state.probing ? 'audit-probe' : 'application' });
+          listen(this, canvasId, contextId, offscreen);
+        }
       }
       return context;
     };
   };
   wrap(globalThis.HTMLCanvasElement && HTMLCanvasElement.prototype, false);
   wrap(globalThis.OffscreenCanvas && OffscreenCanvas.prototype, true);
+  state.loseApplicationContexts = () => {
+    const result = { requested: 0, unsupported: 0, alreadyLost: 0, errors: [] };
+    for (const ref of state.contextRefs.filter((item) => item.source === 'application')) {
+      try {
+        if (ref.context.isContextLost()) { result.alreadyLost++; continue; }
+        const extension = ref.context.getExtension('WEBGL_lose_context');
+        if (!extension) { result.unsupported++; continue; }
+        extension.loseContext();
+        result.requested++;
+      } catch (error) {
+        result.errors.push({ contextId: ref.contextId, error: String(error.message || error) });
+      }
+    }
+    return result;
+  };
   Object.defineProperty(globalThis, '__auditWebGL', { value: state, configurable: true });
 }
 
@@ -288,7 +309,7 @@ function inspectWebGL() {
   for (const canvas of document.querySelectorAll('canvas')) {
     let parent = canvas.parentElement;
     for (let depth = 0; parent && depth < 2; depth++, parent = parent.parentElement) {
-      for (const media of parent.querySelectorAll('img,picture,video')) {
+      for (const media of parent.querySelectorAll('img,picture,video,svg')) {
         if (visible(media)) nearbyMedia.push({ canvas: selectorOf(canvas), media: selectorOf(media), src: media.currentSrc || media.src || null });
       }
     }
@@ -335,8 +356,19 @@ try {
   if (response && response.status() >= 400) report.warnings.push(`navigation returned HTTP ${response.status()}`);
   await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => report.warnings.push('network idle was not reached within 5 seconds; inspection continued'));
   await page.waitForTimeout(500);
-  const result = await page.evaluate(inspectWebGL);
+  let result = await page.evaluate(inspectWebGL);
   if (result.error) throw new Error(result.error);
+  if (simulateContextLoss && !disableWebGL) {
+    report.contextLossSimulation = await page.evaluate(() => globalThis.__auditWebGL.loseApplicationContexts());
+    await page.waitForTimeout(600);
+    result = await page.evaluate(inspectWebGL);
+    if (result.error) throw new Error(result.error);
+    if (!report.contextLossSimulation.requested) {
+      report.warnings.push('context-loss simulation found no live application WebGL context with WEBGL_lose_context');
+    }
+  } else if (simulateContextLoss && disableWebGL) {
+    report.warnings.push('--simulate-context-loss has no live context to lose when --disable-webgl is also set');
+  }
 
   const appContexts = result.contexts.filter((item) => item.source === 'application' && item.webgl);
   const probeContexts = result.contexts.filter((item) => item.source === 'audit-probe');
@@ -363,15 +395,15 @@ try {
   report.contextEvents = result.events;
   report.fallbackEvidence = result.fallbackEvidence;
 
+  const fallback = result.fallbackEvidence;
+  const visibleFallback = fallback.candidates.some((candidate) => candidate.visible) ||
+    fallback.supportMessages.length || fallback.nearbyMedia.length || fallback.canvas2dFallbacks.length;
   if (failedWebGLCalls.length) {
     report.issues.push({
       code: 'webgl-context-request-failed', count: failedWebGLCalls.length,
       simulated: disableWebGL,
       types: [...new Set(failedWebGLCalls.map((call) => call.type))],
     });
-    const fallback = result.fallbackEvidence;
-    const visibleFallback = fallback.candidates.some((candidate) => candidate.visible) ||
-      fallback.supportMessages.length || fallback.nearbyMedia.length || fallback.canvas2dFallbacks.length;
     if (!visibleFallback) report.issues.push({ code: 'no-visible-webgl-fallback-evidence', simulated: disableWebGL, heuristic: true });
   }
   for (const canvas of result.canvases.filter((item) =>
@@ -382,7 +414,9 @@ try {
   for (const event of result.events.filter((item) => item.type === 'webglcontextlost')) {
     const restoredLater = result.events.some((candidate) => candidate.type === 'webglcontextrestored' &&
       candidate.canvasId === event.canvasId && candidate.contextId === event.contextId && candidate.at >= event.at);
-    if (!restoredLater) report.issues.push({ code: 'webgl-context-lost-not-restored', canvasId: event.canvasId, contextId: event.contextId, at: event.at });
+    if (!restoredLater && !visibleFallback) {
+      report.issues.push({ code: 'webgl-context-lost-without-restoration-or-fallback', canvasId: event.canvasId, contextId: event.contextId, at: event.at, heuristic: true });
+    }
   }
   await context.close();
 } catch (error) {
@@ -413,7 +447,8 @@ else {
   for (const issue of report.issues) console.log(`- ${issue.code}${issue.element ? `: ${issue.element}` : ''}`);
   for (const error of report.errors) console.error(`error: ${error}`);
   console.log(`Report: ${reportPath}`);
-  console.log('Fallback evidence is heuristic; no context loss was forced.');
+  if (report.contextLossSimulation) console.log(`Context-loss simulation: ${report.contextLossSimulation.requested} requested, ${report.contextLossSimulation.unsupported} unsupported`);
+  console.log(`Fallback evidence is heuristic; context loss ${simulateContextLoss ? 'was requested where supported' : 'was not forced'}.`);
 }
 if (fatal) process.exitCode = 2;
 else if (failOn === 'issues' && report.issues.length) process.exitCode = 1;

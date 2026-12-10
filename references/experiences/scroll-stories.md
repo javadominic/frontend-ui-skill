@@ -71,10 +71,15 @@ export function createStory(root) {
           trigger: root,
           start: "top top",
           end: () => `+=${root.dataset.scrollLength || window.innerHeight * 4}`,
-          pin: q("[data-stage]"),
+          pin: q("[data-stage]")[0],
           scrub: true,
           invalidateOnRefresh: true,
-          anticipatePin: 1
+          anticipatePin: 1,
+          onUpdate(self) {
+            // Switch complete DOM copy states; do not leave sentences half-scrubbed.
+            const index = Math.min(2, Math.floor(self.progress * 3));
+            setChapterCopy(index, true);
+          }
         }
       });
 
@@ -86,15 +91,6 @@ export function createStory(root) {
         .addLabel("resolve", 0.7)
         .to(q("[data-object]"), { rotate: 0, scale: 1, duration: 0.3 }, 0.7);
 
-      // Separate complete copy states from continuous visual interpolation.
-      q("[data-copy]").forEach((copy, index) => {
-        ScrollTrigger.create({
-          trigger: root,
-          start: () => `${index * 33}% top`,
-          end: () => `${(index + 1) * 33}% top`,
-          onToggle: self => setChapterCopy(index, self.isActive)
-        });
-      });
     }, root);
 
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
