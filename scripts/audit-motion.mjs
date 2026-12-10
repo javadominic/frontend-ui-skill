@@ -223,7 +223,7 @@ let browser;
 let fatal = false;
 try {
   const chromium = await loadChromium();
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } : {});
   for (const mode of ['normal', 'reducedMotion']) {
     const context = await browser.newContext({
       viewport: report.viewport,

@@ -43,7 +43,7 @@ try {
 }
 
 mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } : {});
 const WIDTHS = [375, 768, 1440];
 const report = { url, selector, widths: {}, summary: [] };
 

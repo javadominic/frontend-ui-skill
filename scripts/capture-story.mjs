@@ -186,7 +186,7 @@ let fatal = false;
 let captureFailed = false;
 try {
   const chromium = await loadChromium();
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } : {});
   for (const width of widths) {
     let context;
     const widthWarnings = [];

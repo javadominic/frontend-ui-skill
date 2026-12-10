@@ -245,7 +245,7 @@ let browser;
 let fatal = false;
 try {
   const chromium = await loadChromium();
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } : {});
   const context = await browser.newContext({ viewport: report.viewport, deviceScaleFactor: 1 });
   const page = await context.newPage();
   page.on('pageerror', (error) => report.pageErrors.push(String(error.message || error).slice(0, 500)));

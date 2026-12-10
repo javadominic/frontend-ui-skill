@@ -5,11 +5,11 @@ description: Design, redesign, review or clean up web and app interfaces so they
 
 # Frontend UI skill
 
-Generated interfaces fail in the same ways: every surface glows, every label has an emoji, spacing is whatever number was typed that day, the copy shouts, and the page could belong to any product. This skill fixes the craft and keeps the product. Features, content and section order stay. Every size, colour, word and image becomes a decision.
+Generated interfaces fail in the same ways: every surface glows, every label has an emoji, spacing is whatever number was typed that day, the copy shouts, and the page could belong to any product. This skill fixes the craft and keeps the product. Facts and features stay; in Fix mode, content and section order also stay unless restructuring is explicitly approved. Every size, colour, word, image and movement becomes a decision.
 
 Removing slop is half the job. A clean screen that could belong to any product is the next template. Every run ends with a screen that only this product could have.
 
-**Where richness goes.** Slop spreads colour and effects over chrome: backgrounds, buttons, borders, labels. Craft keeps chrome quiet and puts the richness into one or two moments of content people remember: a rendered object, a beautiful chart, a real photograph, a preview of the real product.
+**Where richness goes.** Slop spreads colour and effects over chrome: backgrounds, buttons, borders, labels. Craft keeps chrome quiet and puts richness into content people remember: a rendered object, beautiful chart, real photograph, product preview or coherent story world. An ordinary page gets one or two dominant moments; an immersive page gets one signature transformation with deliberate supporting beats.
 
 ## Modes
 
@@ -56,7 +56,7 @@ Match the project's stack and tokens when they exist. For a new project with no 
 
 - Next.js (App Router) with Tailwind, tokens as CSS variables, icons from lucide, fonts via `next/font`.
 - Standalone pages: one HTML file, inline CSS with variables, no build step.
-- Motion: pick per section, not per project. GSAP for scroll stories, Motion for React app UI, OGL or R3F for a visual moment, Lottie or Rive for designed states, CSS for everything small. See the section plan and `references/motion.md`.
+- Motion: choose per independent UI section; use one experience orchestrator for a continuous story. GSAP for scroll stories, Motion for React app UI, OGL or R3F for scene rendering, Lottie or Rive for designed states, CSS for everything small. See the section plan, `references/motion.md` and `references/experiences/architecture.md`.
 - Content, theme and links live in config (`references/quality.md`).
 - Community components, prompts and motion templates may accelerate a build. Select them only after direction and architecture, then follow `references/experiences/resources.md` for provenance, licensing, adaptation and audits.
 
