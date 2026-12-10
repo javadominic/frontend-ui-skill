@@ -1,0 +1,44 @@
+{
+  "name": "frontend-ui-skill-experiences",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference implementations, asset pipelines, and reproducible browser validation for the Frontend UI skill.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "vendor": "node scripts/sync-vendor.mjs",
+    "vendor:check": "node scripts/sync-vendor.mjs --check",
+    "assets:generate": "node scripts/generate-experience-assets.mjs && npm run assets:optimize",
+    "assets:optimize": "node scripts/optimize-experience-assets.mjs",
+    "assets:verify": "node scripts/verify-experience-assets.mjs",
+    "build": "npm run build:r3f",
+    "build:r3f": "vite build --config examples/r3f-product/vite.config.mjs",
+    "dev:r3f": "vite --config examples/r3f-product/vite.config.mjs",
+    "preview:r3f": "vite preview --config examples/r3f-product/vite.config.mjs",
+    "test:chromium": "playwright test",
+    "audit:examples": "node scripts/audit-examples.mjs",
+    "validate": "npm run vendor:check && npm run assets:verify && npm run build && npm run test:chromium && npm run audit:examples"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "gsap": "3.13.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@playwright/test": "1.65.2",
+    "esbuild": "0.28.2",
+    "ktx2-encoder": "0.6.0",
+    "meshoptimizer": "0.22.0",
+    "sharp": "0.35.6",
+    "vite": "8.4.2"
+  }
+}

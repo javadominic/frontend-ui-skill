@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive frame-sequence story with bounded decoding, static chapter stills, and failure fallbacks.">
+  <title>Morrow field camera — frame-sequence reference</title>
+  <style>
+    :root { color-scheme:dark; --bg:#101310; --panel:#18201b; --text:#eff0e7; --muted:#b4b9ac; --line:#394137; --accent:#d4f36a; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,sans-serif; }
+    a,button { font:inherit; }
+    a { color:inherit; }
+    a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .skip { position:fixed; z-index:20; top:12px; left:12px; padding:12px 16px; background:var(--text); color:var(--bg); transform:translateY(-160%); }
+    .skip:focus { transform:none; }
+    .hero,.after { padding:96px clamp(20px,7vw,104px); }
+    .hero { min-height:75svh; display:grid; align-content:center; }
+    .hero small,.chapter small { color:var(--accent); }
+    h1,h2,p { margin-top:0; }
+    h1 { max-width:900px; margin:16px 0 24px; font-size:clamp(48px,8vw,104px); line-height:.96; font-weight:500; letter-spacing:-.055em; }
+    .hero p,.after p { max-width:640px; color:var(--muted); font-size:18px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .actions a,.actions button,.chapter-controls button { min-height:48px; padding:10px 16px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); text-decoration:none; cursor:pointer; }
+    .story { position:relative; display:grid; grid-template-columns:minmax(0,7fr) minmax(320px,5fr); border-block:1px solid var(--line); }
+    .visual { grid-column:1; grid-row:1; position:sticky; top:0; height:100svh; min-height:520px; display:grid; place-items:center; background:#18231f; overflow:hidden; }
+    .canvas-wrap { position:absolute; inset:0; display:grid; place-items:center; }
+    canvas,.poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    canvas { opacity:0; }
+    .has-frame canvas { opacity:1; }
+    .has-frame .poster { visibility:hidden; }
+    .scene-status { position:absolute; z-index:2; left:16px; bottom:16px; max-width:calc(100% - 32px); margin:0; padding:8px 12px; border-radius:6px; background:#101310; color:var(--muted); font-size:13px; }
+    .chapter-nav { position:absolute; z-index:3; top:16px; left:16px; right:16px; display:flex; flex-wrap:wrap; gap:8px; }
+    .chapter-nav a { min-height:44px; display:inline-flex; align-items:center; padding:8px 12px; border-radius:8px; background:#101310; color:var(--muted); text-decoration:none; }
+    .chapter-nav a[aria-current="step"] { color:var(--accent); outline:1px solid var(--accent); }
+    .chapters { grid-column:2; grid-row:1; position:relative; z-index:4; }
+    .chapter { min-height:100svh; display:grid; align-content:center; padding:64px clamp(24px,5vw,64px); background:var(--bg); }
+    .chapter h2 { margin:14px 0; font-size:clamp(32px,4vw,56px); line-height:1.04; font-weight:500; letter-spacing:-.04em; }
+    .chapter p { color:var(--muted); }
+    .chapter-still { display:none; width:100%; aspect-ratio:540/760; object-fit:cover; margin-bottom:24px; border-radius:12px; }
+    .chapter-controls { display:flex; gap:8px; margin-top:20px; }
+    .after a { color:var(--accent); }
+    @media (max-width:767px) {
+      .story { grid-template-columns:1fr; }
+      .visual { grid-column:1; height:58svh; min-height:360px; }
+      .chapters { grid-column:1; }
+      .chapter { min-height:100svh; padding:calc(58svh + 32px) 24px 64px; background:transparent; }
+      .chapter > div { padding:24px; background:var(--bg); border-left:2px solid var(--accent); }
+      .chapter-nav a { flex:1; justify-content:center; padding:8px 6px; font-size:12px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .story { display:block; }
+      .visual,.chapter-nav,.chapter-controls { display:none; }
+      .chapter,.chapter > div { min-height:0; padding:48px 24px; background:var(--bg); }
+      .chapter-still { display:block; }
+    }
+    .is-static .story { display:block; }
+    .is-static .visual,.is-static .chapter-nav,.is-static .chapter-controls { display:none; }
+    .is-static .chapter,.is-static .chapter > div { min-height:0; padding:48px 24px; background:var(--bg); }
+    .is-static .chapter-still { display:block; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#details">Skip the frame story</a>
+  <main>
+    <header class="hero">
+      <small>Fictional product · bounded frame-sequence reference</small>
+      <h1>A camera explained in twenty-four composed frames.</h1>
+      <p>Morrow uses a lightweight image sequence instead of real-time 3D. Only six decoded frames are retained; every chapter also has an ordinary HTML and still-image interpretation.</p>
+      <div class="actions"><a href="#frame-body">Start the story</a><button type="button" data-static>Use static version</button><button type="button" data-quality>Reduce visual quality</button></div>
+    </header>
+    <section class="story" id="story" data-experience="frame-sequence" aria-label="Morrow camera construction" data-quality="medium">
+      <div class="visual" data-visual>
+        <div class="canvas-wrap">
+          <img class="poster" data-poster src="./assets/frame-story/desktop/frame-00.webp" width="960" height="600" alt="Morrow field camera, assembled opening composition">
+          <canvas data-canvas aria-hidden="true"></canvas>
+        </div>
+        <nav class="chapter-nav" aria-label="Camera chapters">
+          <a href="#frame-body" data-chapter-link>01 Body</a><a href="#frame-optics" data-chapter-link>02 Optics</a><a href="#frame-controls" data-chapter-link>03 Controls</a><a href="#frame-resolve" data-chapter-link>04 Field view</a>
+        </nav>
+        <p class="scene-status" data-scene-status role="status">Opening poster; interactive frames have not loaded.</p>
+      </div>
+      <div class="chapters">
+        <article class="chapter" id="frame-body" data-story-chapter><img class="chapter-still" src="./assets/frame-story/portrait/frame-00.webp" width="540" height="760" alt="Complete camera body" loading="lazy"><div><small>01 · Body</small><h2>One sealed body establishes the object.</h2><p>The opening frame holds long enough to read. Enhancement never hides this explanation.</p><div class="chapter-controls"><button type="button" data-previous aria-label="Previous chapter">Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="frame-optics" data-story-chapter><img class="chapter-still" src="./assets/frame-story/portrait/frame-08.webp" width="540" height="760" alt="Camera with its lens composition enlarged" loading="lazy"><div><small>02 · Optics</small><h2>The lens becomes the centre of attention.</h2><p>Nearby frames are prefetched around the visitor’s position, while older bitmaps are closed as the bounded cache evicts them.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="frame-controls" data-story-chapter><img class="chapter-still" src="./assets/frame-story/portrait/frame-16.webp" width="540" height="760" alt="Camera physical controls in a warmer composition" loading="lazy"><div><small>03 · Controls</small><h2>Portrait frames are composed, not cropped.</h2><p>The portrait sequence uses a separate viewBox and subject placement. A failed frame keeps the nearest decoded frame or the poster instead of flashing blank.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="frame-resolve" data-story-chapter><img class="chapter-still" src="./assets/frame-story/portrait/frame-23.webp" width="540" height="760" alt="Complete field camera in its final composition" loading="lazy"><div><small>04 · Field view</small><h2>The final image releases into ordinary details.</h2><p>Reduced motion selects these exact chapter stills without playing the intervening sequence. The story and next action remain complete.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+      </div>
+    </section>
+    <section class="after" id="details" tabindex="-1"><h2>The website continues without a renderer.</h2><p>Production specifications, prices, and availability would be verified content. This fictional demonstration makes no product claims.</p><a href="#story">Review the camera story</a></section>
+  </main>
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { chapterAt, clamp, createFrameCache, createQualityController, createRenderScheduler, createVisibilityController, markExperience, setChapterLinks } from './shared/runtime.js';
+    const root = document.querySelector('[data-experience]');
+    const canvas = root.querySelector('[data-canvas]');
+    const context = canvas.getContext('2d');
+    const visual = root.querySelector('[data-visual]');
+    const poster = root.querySelector('[data-poster]');
+    const status = root.querySelector('[data-scene-status]');
+    const chapters = [...root.querySelectorAll('[data-story-chapter]')];
+    const links = [...root.querySelectorAll('[data-chapter-link]')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const portrait = matchMedia('(max-width: 767px)');
+    const staticButton = document.querySelector('[data-static]');
+    const qualityButton = document.querySelector('[data-quality]');
+    let staticMode = reducedMotion.matches;
+    let active = 0;
+    let currentFrame = 0;
+    let visible = true;
+    let disposed = false;
+    let lowQuality = false;
+    const ranges = [{start:0,end:.25},{start:.25,end:.5},{start:.5,end:.75},{start:.75,end:1}];
+    const chapterFrames = [0,8,16,23];
+    const count = 24;
+    const frameUrl = index => `./assets/frame-story/${portrait.matches ? 'portrait' : 'desktop'}/frame-${String(index).padStart(2,'0')}.webp`;
+    const cache = createFrameCache({
+      limit: 6,
+      onError(index, error) {
+        root.dataset.assetError = 'true';
+        status.textContent = `Frame ${index + 1} could not load. Showing the nearest available composition.`;
+        console.warn('Frame fallback:', error.message);
+      }
+    });
+    const scheduler = createRenderScheduler(now => {
+      if (!visible || staticMode || disposed) return false;
+      draw();
+      quality.sample(now - (scheduler.lastNow || now));
+      scheduler.lastNow = now;
+      return false;
+    });
+    const quality = createQualityController({
+      root, reducedMotion,
+      onChange(tier, { manual }) {
+        lowQuality = tier === 'low';
+        qualityButton.textContent = tier === 'low' ? 'Use automatic quality' : 'Reduce visual quality';
+        qualityButton.setAttribute('aria-pressed', String(tier === 'low'));
+        if (tier === 'static' && !reducedMotion.matches) setStatic(true);
+        resize();
+      }
+    });
+    function drawImage(image) {
+      if (!image) return;
+      const width = image.width, height = image.height;
+      const scale = Math.max(canvas.width / width, canvas.height / height);
+      const x = (canvas.width - width * scale) / 2, y = (canvas.height - height * scale) / 2;
+      context.clearRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,x,y,width*scale,height*scale);
+      visual.classList.add('has-frame');
+      root.dataset.frameCache = String(cache.stats().cached);
+    }
+    async function draw() {
+      const image = cache.nearest(currentFrame);
+      if (image) drawImage(image);
+      const loaded = await cache.load(currentFrame, frameUrl(currentFrame));
+      if (loaded && !disposed) {
+        root.dataset.assetError = 'false';
+        drawImage(loaded);
+        status.textContent = `Frame ${currentFrame + 1} of ${count}; ${cache.stats().cached} decoded frame${cache.stats().cached === 1 ? '' : 's'} retained.`;
+        visual.dataset.ready = 'true';
+        markExperience('experience:interactive');
+      }
+      if (!lowQuality && visible && !document.hidden) {
+        const indices = new Set([currentFrame-2,currentFrame-1,currentFrame+1,currentFrame+2,chapterFrames[Math.min(3,active+1)]].filter(index => index >= 0 && index < count));
+        cache.prefetch([...indices], frameUrl);
+      }
+    }
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, lowQuality ? 1 : 1.5);
+      canvas.width = Math.max(1,Math.round(rect.width*dpr));
+      canvas.height = Math.max(1,Math.round(rect.height*dpr));
+      poster.src = frameUrl(chapterFrames[active]);
+      poster.width = portrait.matches ? 540 : 960;
+      poster.height = portrait.matches ? 760 : 600;
+      drawImage(cache.nearest(currentFrame));
+    }
+    function setActive(index) {
+      index = clamp(index,0,3);
+      if (index === active && root.dataset.chapter) return;
+      active = index;
+      root.dataset.chapter = chapters[index].id;
+      setChapterLinks(links,index);
+      root.dispatchEvent(new CustomEvent('experience:chapter',{detail:{index}}));
+    }
+    function setStatic(value) {
+      staticMode = value;
+      document.body.classList.toggle('is-static',staticMode);
+      staticButton.textContent = staticMode ? 'Enable frame sequence' : 'Use static version';
+      staticButton.setAttribute('aria-pressed',String(staticMode));
+      staticButton.hidden = reducedMotion.matches;
+      if (staticMode) {
+        scheduler.stop();
+        status.textContent = reducedMotion.matches ? 'Reduced-motion chapter stills and complete HTML story.' : 'Static chapter stills selected.';
+      } else {
+        cache.clear();
+        visual.classList.remove('has-frame');
+        resize();
+        scheduler.request();
+      }
+    }
+    let trigger;
+    if (context && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      trigger = ScrollTrigger.create({
+        trigger:root,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
+        onUpdate(self) {
+          if (staticMode) return;
+          const next = chapterAt(self.progress,ranges);
+          setActive(next);
+          currentFrame = Math.round(self.progress*(count-1));
+          scheduler.request();
+        },
+        onRefresh(self) {
+          if (!staticMode) currentFrame = Math.round(self.progress*(count-1));
+          resize();
+          scheduler.request();
+        }
+      });
+    } else {
+      status.textContent = 'Animation controller unavailable. Static chapter stills remain.';
+      setStatic(true);
+    }
+    const disposeVisibility = createVisibilityController(root,({visible:next}) => {
+      visible = next;
+      scheduler.setActive(visible && !staticMode);
+      if (visible) scheduler.request();
+    });
+    function goTo(index) {
+      const target = chapters[clamp(index,0,3)];
+      target.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+      history.replaceState(null,'',`#${target.id}`);
+    }
+    root.querySelectorAll('[data-previous]').forEach(button => button.addEventListener('click',() => goTo(active-1)));
+    root.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click',() => goTo(active+1)));
+    links.forEach(link => link.addEventListener('click',() => history.replaceState(null,'',link.hash)));
+    staticButton.addEventListener('click',() => setStatic(!staticMode));
+    qualityButton.addEventListener('click',() => {
+      if (quality.manual && lowQuality) quality.useAutomatic();
+      else quality.set('low',{user:true,reason:'visitor'});
+    });
+    portrait.addEventListener('change',() => { cache.clear(); visual.classList.remove('has-frame'); resize(); scheduler.request(); });
+    reducedMotion.addEventListener('change',event => { quality.syncPreference(); setStatic(event.matches); });
+    window.addEventListener('pagehide',event => {
+      if (event.persisted) return;
+      disposed = true;
+      trigger?.kill(); scheduler.dispose(); disposeVisibility(); cache.dispose();
+    },{once:true});
+    const requested = location.hash && chapters.findIndex(chapter => chapter.id === location.hash.slice(1));
+    if (requested >= 0) setActive(requested);
+    setStatic(staticMode);
+    resize();
+    markExperience('experience:usable');
+    if (!staticMode) cache.load(0,frameUrl(0)).then(() => { markExperience('experience:poster'); scheduler.request(); });
+  </script>
+</body>
+</html>

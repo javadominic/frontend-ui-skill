@@ -1,0 +1,18 @@
+{
+  "packages": {
+    "three": "0.170.0",
+    "gsap": "3.13.0"
+  },
+  "files": {
+    "three/three.module.js": "767c53cb15bbed6952d91d7f5fd3f5c7b81f0083888b4cae7c3aeb74067be4fd",
+    "three/three.webgpu.js": "3326d0a9b396cedf5387bf8dfe53afd96ef925728b7b6fe1942245142655e39e",
+    "three/tsl.js": "e0f1ff97db8eaef9e22c56e33d3d0c9790b14a124f34bdc65170624c781fbe5c",
+    "three/addons/loaders/GLTFLoader.js": "89de5ba85fa924d82add42d70b3289c41cafc30651c23bf12c02c0655ef339c6",
+    "three/addons/loaders/KTX2Loader.js": "1443f264dc94df2cefd3aa9198427945013686555b3a60dab70ffbe00bd45ea4",
+    "three/addons/libs/meshopt_decoder.module.js": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468",
+    "gsap/gsap.min.js": "96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6",
+    "gsap/ScrollTrigger.min.js": "308219390e5e3b84cda0c481e70caa9820883ae10bda44e6e9a149a81aac4b3f",
+    "THREE-LICENSE.txt": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+    "GSAP-LICENSE.txt": "b78bb156a1ad3ab68e32334fd89385fb7dce1d361b03608b468cea7285f5f2e2"
+  }
+}

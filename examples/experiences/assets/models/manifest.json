@@ -1,0 +1,33 @@
+{
+  "generatedBy": "scripts/optimize-experience-assets.mjs",
+  "source": "aster-lamp-source.glb",
+  "delivered": "aster-lamp.optimized.glb",
+  "sourceBytes": 22648,
+  "optimizedBytes": 10440,
+  "reductionPercent": 53.9,
+  "sourceSha256": "ccd558b2a4982af57011403855edce55b2f8614c007334c04761d689f94e0474",
+  "deliveredSha256": "c1d966e70ff8af4bf20b0bfc15945726626e99d5184e47651bb205e982d3b563",
+  "units": "metres",
+  "triangles": 480,
+  "nodes": [
+    "AsterBase",
+    "AsterStem",
+    "AsterShade"
+  ],
+  "textures": [
+    {
+      "name": "Original subtle material grain",
+      "mimeType": "image/ktx2",
+      "bytes": 566,
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "compression": {
+    "geometry": "EXT_meshopt_compression",
+    "textures": "KHR_texture_basisu / UASTC with mipmaps"
+  },
+  "provenance": "Original procedural geometry and texture; see ../ASSET-LICENSE.md"
+}

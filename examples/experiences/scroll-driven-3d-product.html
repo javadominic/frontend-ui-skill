@@ -3,318 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A fictional scroll-driven Three.js product story with semantic HTML and static fallbacks.">
-  <title>Aster modular lamp — 3D story reference</title>
+  <meta name="description" content="A production-like Three.js GLB story with Meshopt, KTX2, adaptive quality, chapter posters, and context recovery.">
+  <title>Aster modular lamp — Three.js production reference</title>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/webgpu":"./vendor/three/three.webgpu.js","three/tsl":"./vendor/three/tsl.js"}}</script>
   <style>
     :root { color-scheme:dark; --bg:#0e1114; --surface:#171c20; --text:#edf0eb; --muted:#abb4b4; --line:#323b3e; --accent:#ffb65c; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,sans-serif; }
     a,button { font:inherit; }
     a { color:inherit; }
-    a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
     .skip { position:fixed; z-index:20; top:12px; left:12px; padding:12px 16px; background:var(--text); color:var(--bg); transform:translateY(-160%); }
     .skip:focus { transform:none; }
     .top { min-height:70svh; display:grid; align-content:center; padding:80px clamp(20px,7vw,104px); }
-    .top small { color:var(--accent); }
+    .top small,.chapter small { color:var(--accent); }
     h1,h2,p { margin-top:0; }
     h1 { max-width:850px; margin:16px 0 24px; font-size:clamp(48px,8vw,104px); line-height:.96; font-weight:500; letter-spacing:-.055em; }
-    .top p { max-width:610px; color:var(--muted); font-size:18px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
-    .actions a,.actions button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:0 18px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--text); text-decoration:none; cursor:pointer; }
+    .top p { max-width:650px; color:var(--muted); font-size:18px; }
+    .actions,.chapter-controls { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .actions a,.actions button,.chapter-controls button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); text-decoration:none; cursor:pointer; }
     .actions a:first-child { border-color:var(--accent); color:var(--accent); }
+    [hidden] { display:none !important; }
     .story { position:relative; display:grid; grid-template-columns:minmax(320px,5fr) minmax(0,7fr); border-top:1px solid var(--line); }
     .visual { grid-column:2; grid-row:1; position:sticky; top:0; height:100svh; min-height:520px; background:#14191c; overflow:hidden; }
     .canvas-wrap { position:absolute; inset:0; }
-    #scene-canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 240ms ease; pointer-events:none; }
+    #scene-canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 180ms ease; pointer-events:none; }
     .is-ready #scene-canvas { opacity:1; }
-    .poster { position:absolute; inset:0; display:grid; place-items:center; background:#14191c; }
-    .poster svg { width:min(72%,520px); }
-    .scene-status { position:absolute; z-index:2; left:20px; bottom:20px; margin:0; padding:8px 12px; border-radius:6px; background:#0e1114; color:var(--muted); font-size:13px; }
-    .chapters { grid-column:1; grid-row:1; position:relative; z-index:1; }
+    .poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .is-ready .poster { visibility:hidden; }
+    .scene-status { position:absolute; z-index:2; left:20px; right:20px; bottom:20px; margin:0; padding:8px 12px; border-radius:6px; background:#0e1114; color:var(--muted); font-size:13px; }
+    .chapter-nav { position:absolute; z-index:3; top:16px; left:16px; right:16px; display:flex; flex-wrap:wrap; gap:8px; }
+    .chapter-nav a { min-height:44px; display:flex; align-items:center; padding:8px 12px; border-radius:8px; background:#0e1114; color:var(--muted); text-decoration:none; }
+    .chapter-nav a[aria-current="step"] { color:var(--accent); outline:1px solid var(--accent); }
+    .chapters { grid-column:1; grid-row:1; position:relative; z-index:4; }
     .chapter { min-height:100svh; display:grid; align-content:center; padding:64px clamp(24px,5vw,72px); background:var(--bg); border-bottom:1px solid var(--line); }
-    .chapter small { color:var(--accent); }
     .chapter h2 { max-width:480px; margin:16px 0; font-size:clamp(32px,4vw,56px); line-height:1.04; font-weight:500; letter-spacing:-.04em; }
     .chapter p { max-width:470px; color:var(--muted); }
+    .chapter-still { display:none; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:24px; border-radius:12px; }
     .after { padding:96px clamp(20px,8vw,120px); }
-    .after h2 { font-size:clamp(32px,5vw,64px); font-weight:500; letter-spacing:-.04em; }
+    .after h2 { margin:0 0 16px; font-size:clamp(32px,5vw,64px); font-weight:500; letter-spacing:-.04em; }
     .after p { max-width:620px; color:var(--muted); }
     .after a { color:var(--accent); }
     @media (max-width:767px) {
-      .story { display:grid; grid-template-columns:minmax(0,1fr); }
-      .visual { grid-column:1; grid-row:1; height:52svh; min-height:340px; }
+      .story { grid-template-columns:minmax(0,1fr); }
+      .visual { grid-column:1; grid-row:1; height:54svh; min-height:360px; }
       .chapters { grid-column:1; grid-row:1; }
-      .chapter { min-height:100svh; padding:calc(52svh + 32px) clamp(24px,5vw,72px) 64px; background:transparent; }
+      .chapter { min-height:100svh; padding:calc(54svh + 32px) 24px 64px; background:transparent; }
+      .chapter > div { padding:24px; background:var(--bg); border-left:2px solid var(--accent); }
+      .chapter-nav a { flex:1; justify-content:center; padding:8px 6px; font-size:12px; }
     }
     @media (prefers-reduced-motion:reduce) {
       #scene-canvas { transition:none; }
-      .visual { position:relative; }
-      .chapter { min-height:0; }
-    }
-    @media (max-width:767px) and (prefers-reduced-motion:reduce) {
       .story { display:block; }
-      .chapter { padding:48px clamp(24px,5vw,72px); background:var(--bg); }
+      .visual,.chapter-nav,.chapter-controls { display:none; }
+      .chapter,.chapter > div { min-height:0; padding:48px 24px; background:var(--bg); }
+      .chapter-still { display:block; }
     }
+    .is-static .story { display:block; }
+    .is-static .visual,.is-static .chapter-nav,.is-static .chapter-controls { display:none; }
+    .is-static .chapter,.is-static .chapter > div { min-height:0; padding:48px 24px; background:var(--bg); }
+    .is-static .chapter-still { display:block; }
   </style>
 </head>
 <body>
   <a class="skip" href="#details">Skip the 3D story</a>
   <main>
     <header class="top">
-      <small>Fictional product · Three.js reference</small>
+      <small>Fictional product · optimized Three.js reference</small>
       <h1>Aster is a lamp built in layers.</h1>
-      <p>A procedural 3D demonstration of a base, stem and shade separating and rejoining as the native document scrolls. No model download is required for this reference.</p>
-      <div class="actions">
-        <a href="#story">Start the story</a>
-        <button type="button" id="static-toggle" aria-pressed="false">Use static version</button>
-      </div>
+      <p>A real GLB with Meshopt geometry and a KTX2 material texture moves through four camera compositions. The complete story remains available as semantic HTML and chapter posters.</p>
+      <div class="actions"><a href="#lamp-base">Start the story</a><button type="button" data-static>Use static version</button><button type="button" data-quality>Reduce visual quality</button><button type="button" data-retry hidden>Retry 3D scene</button></div>
     </header>
-
-    <section class="story" id="story" aria-label="Modular lamp construction">
+    <section class="story" id="story" data-experience="three-product" aria-label="Modular lamp construction" data-quality="medium">
       <div class="visual" data-visual>
-        <div class="canvas-wrap">
-          <div class="poster" data-poster data-webgl-fallback aria-hidden="true">
-            <svg viewBox="0 0 500 500">
-              <ellipse cx="250" cy="420" rx="130" ry="24" fill="#252c2f"/>
-              <path d="M168 386h164l28 44H140z" fill="#b66e35" stroke="#ffc17a" stroke-width="3"/>
-              <path d="M240 142h20v244h-20z" fill="#d9d5c6"/>
-              <path d="M138 80h224l52 154H86z" fill="#d78a45" stroke="#ffc17a" stroke-width="3"/>
-              <ellipse cx="250" cy="234" rx="164" ry="22" fill="#8f542c"/>
-              <circle cx="250" cy="142" r="15" fill="#ffb65c"/>
-            </svg>
-          </div>
-          <canvas id="scene-canvas" aria-hidden="true"></canvas>
-          <p class="scene-status" data-status role="status">Static opening frame</p>
-        </div>
+        <div class="canvas-wrap"><img class="poster" data-poster src="./assets/posters/aster-0.webp" width="1200" height="900" alt="Aster lamp opening composition"><canvas id="scene-canvas" data-canvas aria-hidden="true"></canvas></div>
+        <nav class="chapter-nav" aria-label="Lamp chapters"><a href="#lamp-base" data-chapter-link>01 Base</a><a href="#lamp-stem" data-chapter-link>02 Stem</a><a href="#lamp-shade" data-chapter-link>03 Shade</a><a href="#lamp-complete" data-chapter-link>04 Assembly</a></nav>
+        <p class="scene-status" data-scene-status role="status">Static opening frame</p>
       </div>
       <div class="chapters">
-        <article class="chapter" id="lamp-base">
-          <small>01 · Base</small><h2>A weighted starting point.</h2>
-          <p>The story begins with the complete lamp. The base remains the visual anchor while the camera establishes the whole object.</p>
-        </article>
-        <article class="chapter" id="lamp-stem">
-          <small>02 · Stem</small><h2>The support separates from the base.</h2>
-          <p>At the middle of the story, the parts move apart along one axis. This makes their relationship visible without relying on a specification diagram.</p>
-        </article>
-        <article class="chapter" id="lamp-shade">
-          <small>03 · Shade</small><h2>Light and material become the focus.</h2>
-          <p>The camera reframes the shade and the scene light warms. Interface colours stay stable while the scene carries the narrative colour change.</p>
-        </article>
-        <article class="chapter" id="lamp-complete">
-          <small>04 · Assembly</small><h2>The parts return to one composition.</h2>
-          <p>The final camera settles and rendering stops when values reach rest. The following product details never depend on WebGL.</p>
-        </article>
+        <article class="chapter" id="lamp-base" data-story-chapter><img class="chapter-still" src="./assets/posters/aster-0.webp" width="1200" height="900" alt="Assembled Aster lamp"><div><small>01 · Base</small><h2>A weighted starting point.</h2><p>The base remains the visual anchor while the camera establishes the complete object. Source and delivery sizes are recorded in the asset manifest.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="lamp-stem" data-story-chapter><img class="chapter-still" src="./assets/posters/aster-1.webp" width="1200" height="900" alt="Aster lamp stem separating from the base" loading="lazy"><div><small>02 · Stem</small><h2>The support separates from the base.</h2><p>Parts move apart along one axis. Normalized scroll writes to one render scheduler; no React or DOM state is updated per frame.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="lamp-shade" data-story-chapter><img class="chapter-still" src="./assets/posters/aster-2.webp" width="1200" height="900" alt="Aster shade in a warmer camera composition" loading="lazy"><div><small>03 · Shade</small><h2>Light and material become the focus.</h2><p>The camera reframes for portrait screens. Sustained slow frames can reduce DPR without removing content or chapter controls.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
+        <article class="chapter" id="lamp-complete" data-story-chapter><img class="chapter-still" src="./assets/posters/aster-3.webp" width="1200" height="900" alt="Aster lamp reassembled in its final composition" loading="lazy"><div><small>04 · Assembly</small><h2>The parts return to one composition.</h2><p>The final camera settles and rendering stops. Context loss reveals this chapter’s poster and offers one bounded restoration or an explicit retry.</p><div class="chapter-controls"><button type="button" data-previous>Previous</button><button type="button" data-next>Next chapter</button></div></div></article>
       </div>
     </section>
-
-    <section class="after" id="details" tabindex="-1">
-      <h2>Ordinary product details follow.</h2>
-      <p>A client build would place verified dimensions, materials, pricing and availability here. The demonstration intentionally leaves those facts unclaimed.</p>
-      <p><a href="#story">Review the construction</a></p>
-    </section>
+    <section class="after" id="details" tabindex="-1"><h2>Ordinary product details follow.</h2><p>A client build would place verified dimensions, materials, pricing, and availability here. The demonstration intentionally leaves those facts unclaimed.</p><p><a href="#story">Review the construction</a></p></section>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js"></script>
   <script type="module">
-    const canvas = document.querySelector("#scene-canvas");
-    const visual = document.querySelector("[data-visual]");
-    const story = document.querySelector("#story");
-    const status = document.querySelector("[data-status]");
-    const toggle = document.querySelector("#static-toggle");
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let cleanup = null;
+    import { chapterAt, clamp, createQualityController, createRenderScheduler, createVisibilityController, markExperience, setChapterLinks } from './shared/runtime.js';
+    const root = document.querySelector('[data-experience]');
+    const canvas = root.querySelector('[data-canvas]');
+    const visual = root.querySelector('[data-visual]');
+    const poster = root.querySelector('[data-poster]');
+    const status = root.querySelector('[data-scene-status]');
+    const chapters = [...root.querySelectorAll('[data-story-chapter]')];
+    const links = [...root.querySelectorAll('[data-chapter-link]')];
+    const staticButton = document.querySelector('[data-static]');
+    const qualityButton = document.querySelector('[data-quality]');
+    const retryButton = document.querySelector('[data-retry]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let staticMode = reducedMotion.matches;
+    let active = 0;
     let generation = 0;
-    let staticMode = motion.matches;
-
-    function syncToggle() {
-      toggle.setAttribute("aria-pressed", String(staticMode));
-      toggle.textContent = staticMode ? "Enable interactive scene" : "Use static version";
-      toggle.hidden = motion.matches;
-      if (motion.matches) status.textContent = "Reduced-motion poster and complete HTML story";
+    let cleanup = null;
+    let restoreAttempts = 0;
+    let visible = true;
+    const ranges = [{start:0,end:.25},{start:.25,end:.5},{start:.5,end:.75},{start:.75,end:1}];
+    const quality = createQualityController({ root, reducedMotion, onChange(tier) {
+      qualityButton.textContent = tier === 'low' ? 'Use automatic quality' : 'Reduce visual quality';
+      qualityButton.setAttribute('aria-pressed',String(tier === 'low'));
+    }});
+    function setActive(index) {
+      index = clamp(index,0,3);
+      if (index === active && root.dataset.chapter) return;
+      active = index;
+      root.dataset.chapter = chapters[index].id;
+      poster.src = `./assets/posters/aster-${index}.webp`;
+      setChapterLinks(links,index);
+      root.dispatchEvent(new CustomEvent('experience:chapter',{detail:{index}}));
     }
-
+    function setStatic(value,message) {
+      staticMode = value;
+      document.body.classList.toggle('is-static',staticMode);
+      staticButton.textContent = staticMode ? 'Enable interactive scene' : 'Use static version';
+      staticButton.setAttribute('aria-pressed',String(staticMode));
+      staticButton.hidden = reducedMotion.matches;
+      if (message) status.textContent = message;
+    }
+    function disposeScene() {
+      generation++;
+      if (cleanup) cleanup();
+      cleanup = null;
+      visual.classList.remove('is-ready');
+      visual.dataset.ready = 'false';
+    }
     async function enhance() {
-      if (staticMode || cleanup) return;
+      if (staticMode || cleanup || !window.gsap || !window.ScrollTrigger) {
+        if (!window.gsap || !window.ScrollTrigger) setStatic(true,'Scroll controller unavailable. Static chapters remain.');
+        return;
+      }
       const own = ++generation;
-      status.textContent = "Preparing the interactive scene";
+      retryButton.hidden = true;
+      status.textContent = 'Preparing the optimized 3D scene';
+      root.dataset.rendererState = 'loading';
       try {
-        const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+        const [THREE,{GLTFLoader},{KTX2Loader},{MeshoptDecoder}] = await Promise.all([
+          import('three'),import('./vendor/three/addons/loaders/GLTFLoader.js'),import('./vendor/three/addons/loaders/KTX2Loader.js'),import('./vendor/three/addons/libs/meshopt_decoder.module.js')
+        ]);
         if (own !== generation || staticMode) return;
-        if (!window.gsap || !window.ScrollTrigger) throw new Error("Scroll controller unavailable");
         gsap.registerPlugin(ScrollTrigger);
-
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+        const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, 1, .1, 50);
-        const lamp = new THREE.Group();
-        scene.add(lamp);
-        scene.add(new THREE.HemisphereLight(0xdde6e5, 0x25201c, 1.8));
-        const key = new THREE.DirectionalLight(0xffc17a, 3.2);
-        key.position.set(4, 6, 5);
-        scene.add(key);
-
-        const metal = new THREE.MeshStandardMaterial({ color: 0xd9d5c6, roughness: .46, metalness: .35 });
-        const shadeMaterial = new THREE.MeshStandardMaterial({ color: 0xd78a45, roughness: .58, side: THREE.DoubleSide });
-        const baseMaterial = new THREE.MeshStandardMaterial({ color: 0x9b5c30, roughness: .7 });
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, .42, 48), baseMaterial);
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 2.75, 24), metal);
-        const shade = new THREE.Mesh(new THREE.CylinderGeometry(.68, 1.5, 1.2, 48, 1, true), shadeMaterial);
-        base.position.y = -1.55;
-        stem.position.y = 0;
-        shade.position.y = 1.65;
-        lamp.add(base, stem, shade);
-        lamp.rotation.y = -.42;
-
+        const camera = new THREE.PerspectiveCamera(35,1,.1,50);
+        scene.add(new THREE.HemisphereLight(0xdde6e5,0x25201c,1.8));
+        const key = new THREE.DirectionalLight(0xffc17a,3.2);
+        key.position.set(4,6,5); scene.add(key);
+        const ktx2 = new KTX2Loader().setTranscoderPath(new URL('./assets/decoders/basis/',document.baseURI).href).detectSupport(renderer);
+        const loader = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
+        const modelUrl = new URL('./assets/models/aster-lamp.optimized.glb',document.baseURI).href;
+        const gltf = await new Promise((resolve,reject) => loader.load(modelUrl,resolve,event => {
+          if (event.total) status.textContent = `Loading model: ${Math.min(100,Math.round(event.loaded/event.total*100))}%`;
+          else status.textContent = 'Loading model and compressed material';
+        },reject));
+        if (own !== generation || staticMode) {
+          gltf.scene.traverse(object => { object.geometry?.dispose(); });
+          ktx2.dispose(); renderer.dispose();
+          return;
+        }
+        const model = gltf.scene;
+        scene.add(model);
+        const base = model.getObjectByName('AsterBase');
+        const stem = model.getObjectByName('AsterStem');
+        const shade = model.getObjectByName('AsterShade');
+        if (!base || !stem || !shade) throw new Error('GLB is missing its named lamp parts');
+        const initial = {base:base.position.y,stem:stem.position.y,shade:shade.position.y};
         const poses = [
-          { at: 0, position: [4.4, 2.2, 7.6], target: [0, .15, 0], rotation: -.42 },
-          { at: .42, position: [3.2, 1.1, 6.1], target: [0, .15, 0], rotation: .15 },
-          { at: .7, position: [2.3, 3.2, 5.4], target: [0, 1.1, 0], rotation: .62 },
-          { at: 1, position: [4.4, 2.2, 7.6], target: [0, .15, 0], rotation: .18 }
+          {at:0,position:[4.4,2.2,7.6],target:[0,.15,0],rotation:-.42},
+          {at:.42,position:[3.2,1.1,6.1],target:[0,.15,0],rotation:.15},
+          {at:.7,position:[2.3,3.2,5.4],target:[0,1.1,0],rotation:.62},
+          {at:1,position:[4.4,2.2,7.6],target:[0,.15,0],rotation:.18}
         ];
         const targetVector = new THREE.Vector3();
-        let targetProgress = 0;
-        let currentProgress = 0;
-        let frame = 0;
-        let running = false;
-        let visible = true;
-        let disposed = false;
-        let failed = false;
-
-        function applyProgress(progress) {
-          const nextIndex = Math.min(poses.length - 1, poses.findIndex((pose, index) => index > 0 && progress <= pose.at));
-          const upperIndex = nextIndex <= 0 ? 1 : nextIndex;
-          const a = poses[upperIndex - 1];
-          const b = poses[upperIndex];
-          const t = THREE.MathUtils.clamp((progress - a.at) / (b.at - a.at), 0, 1);
-          camera.position.set(
-            THREE.MathUtils.lerp(a.position[0], b.position[0], t),
-            THREE.MathUtils.lerp(a.position[1], b.position[1], t),
-            THREE.MathUtils.lerp(a.position[2], b.position[2], t)
-          );
-          targetVector.set(
-            THREE.MathUtils.lerp(a.target[0], b.target[0], t),
-            THREE.MathUtils.lerp(a.target[1], b.target[1], t),
-            THREE.MathUtils.lerp(a.target[2], b.target[2], t)
-          );
-          camera.lookAt(targetVector);
-          lamp.rotation.y = THREE.MathUtils.lerp(a.rotation, b.rotation, t);
-          const separation = Math.sin(progress * Math.PI) * 1.05;
-          base.position.y = -1.55 - separation * .35;
-          shade.position.y = 1.65 + separation;
-          key.color.setHSL(.085, .72, .68 + progress * .1);
-        }
-
-        function tick() {
-          frame = 0;
-          if (!running || disposed) return;
-          currentProgress += (targetProgress - currentProgress) * .16;
-          if (Math.abs(targetProgress - currentProgress) < .0004) currentProgress = targetProgress;
+        let targetProgress = 0,currentProgress = 0,lastTime = 0,disposed = false,failed = false,restoreTimer = 0;
+        let lowQuality = quality.tier === 'low';
+        const scheduler = createRenderScheduler(now => {
+          if (disposed || failed || staticMode) return false;
+          if (lastTime) quality.sample(now-lastTime);
+          lastTime = now;
+          lowQuality = quality.tier === 'low';
+          currentProgress += (targetProgress-currentProgress)*.16;
+          if (Math.abs(targetProgress-currentProgress)<.0004) currentProgress = targetProgress;
           applyProgress(currentProgress);
-          renderer.render(scene, camera);
-          if (targetProgress !== currentProgress) requestTick();
-        }
-        function requestTick() { if (running && !frame && !disposed) frame = requestAnimationFrame(tick); }
-        function syncPlayback() {
-          running = visible && !document.hidden && !disposed && !failed;
-          if (!running) { cancelAnimationFrame(frame); frame = 0; }
-          else requestTick();
+          renderer.render(scene,camera);
+          root.dataset.drawCalls = String(renderer.info.render.calls);
+          root.dataset.triangles = String(renderer.info.render.triangles);
+          if (targetProgress !== currentProgress) return true;
+          lastTime = 0;
+          return false;
+        });
+        function applyProgress(progress) {
+          const found = poses.findIndex((pose,index) => index > 0 && progress <= pose.at);
+          const upper = found <= 0 ? 1 : found;
+          const a = poses[upper-1],b = poses[upper];
+          const t = THREE.MathUtils.clamp((progress-a.at)/(b.at-a.at),0,1);
+          camera.position.set(...a.position.map((value,index) => THREE.MathUtils.lerp(value,b.position[index],t)));
+          targetVector.set(...a.target.map((value,index) => THREE.MathUtils.lerp(value,b.target[index],t)));
+          camera.lookAt(targetVector);
+          model.rotation.y = THREE.MathUtils.lerp(a.rotation,b.rotation,t);
+          const separation = Math.sin(progress*Math.PI)*1.05;
+          base.position.y = initial.base-separation*.35;
+          stem.position.y = initial.stem;
+          shade.position.y = initial.shade+separation;
+          key.color.setHSL(.085,.72,.68+progress*.1);
         }
         function resize() {
           const rect = canvas.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-          renderer.setSize(rect.width, rect.height, false);
-          camera.aspect = rect.width / rect.height;
+          const cap = lowQuality ? 1 : quality.tier === 'high' ? 1.75 : 1.5;
+          renderer.setPixelRatio(Math.min(devicePixelRatio || 1,cap));
+          renderer.setSize(rect.width,rect.height,false);
+          camera.aspect = rect.width/rect.height;
           camera.fov = camera.aspect < .85 ? 46 : 35;
           camera.updateProjectionMatrix();
           applyProgress(currentProgress);
-          renderer.render(scene, camera);
+          renderer.render(scene,camera);
         }
-
-        const trigger = ScrollTrigger.create({
-          trigger: story,
-          start: "top top",
-          end: "bottom bottom",
-          invalidateOnRefresh: true,
-          onUpdate(self) { targetProgress = self.progress; requestTick(); },
-          onRefresh(self) { targetProgress = self.progress; currentProgress = self.progress; applyProgress(currentProgress); resize(); }
+        const trigger = ScrollTrigger.create({trigger:root,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,
+          onUpdate(self) { targetProgress = self.progress; setActive(chapterAt(self.progress,ranges)); scheduler.request(); },
+          onRefresh(self) { targetProgress = self.progress; currentProgress = self.progress; setActive(chapterAt(self.progress,ranges)); applyProgress(currentProgress); resize(); }
         });
-        const resizeObserver = new ResizeObserver(resize);
-        resizeObserver.observe(canvas);
-        const intersectionObserver = new IntersectionObserver(entries => {
-          visible = entries[0]?.isIntersecting ?? true;
-          syncPlayback();
-        });
-        intersectionObserver.observe(story);
-        const onVisibility = () => syncPlayback();
+        const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(canvas);
+        const disposeVisibility = createVisibilityController(root,({visible:next}) => { visible = next; scheduler.setActive(visible && !failed && !staticMode); if (visible) scheduler.request(); });
         const onLost = event => {
-          event.preventDefault();
-          failed = true;
-          status.textContent = "3D paused. The static story remains available.";
-          visual.classList.remove("is-ready");
-          syncPlayback();
+          event.preventDefault(); failed = true; root.dataset.rendererState = 'lost';
+          visual.classList.remove('is-ready'); scheduler.stop();
+          status.textContent = '3D context lost. The chapter poster and story remain; restoration will be attempted once.';
+          retryButton.hidden = false;
+          clearTimeout(restoreTimer);
+          restoreTimer = setTimeout(() => { if (failed) status.textContent = '3D remains unavailable. Use the static story or retry explicitly.'; },5000);
         };
-        document.addEventListener("visibilitychange", onVisibility);
-        canvas.addEventListener("webglcontextlost", onLost);
-
+        const onRestored = () => {
+          if (!failed || restoreAttempts >= 1 || disposed) return;
+          restoreAttempts++;
+          clearTimeout(restoreTimer);
+          status.textContent = 'Context restored. Rebuilding the scene once.';
+          disposeScene();
+          enhance();
+        };
+        canvas.addEventListener('webglcontextlost',onLost);
+        canvas.addEventListener('webglcontextrestored',onRestored);
         cleanup = () => {
-          disposed = true;
-          running = false;
-          cancelAnimationFrame(frame);
-          trigger.kill();
-          resizeObserver.disconnect();
-          intersectionObserver.disconnect();
-          document.removeEventListener("visibilitychange", onVisibility);
-          canvas.removeEventListener("webglcontextlost", onLost);
-          const geometries = new Set();
-          const materials = new Set();
+          disposed = true; clearTimeout(restoreTimer); trigger.kill(); resizeObserver.disconnect(); disposeVisibility(); scheduler.dispose();
+          canvas.removeEventListener('webglcontextlost',onLost); canvas.removeEventListener('webglcontextrestored',onRestored);
+          const geometries = new Set(),materials = new Set(),textures = new Set();
           scene.traverse(object => {
             if (object.geometry) geometries.add(object.geometry);
             const list = Array.isArray(object.material) ? object.material : [object.material];
-            list.filter(Boolean).forEach(material => materials.add(material));
+            list.filter(Boolean).forEach(material => { materials.add(material); Object.values(material).forEach(value => { if (value?.isTexture) textures.add(value); }); });
           });
-          geometries.forEach(geometry => geometry.dispose());
-          materials.forEach(material => material.dispose());
-          renderer.dispose();
-          visual.classList.remove("is-ready");
+          textures.forEach(texture => texture.dispose()); geometries.forEach(geometry => geometry.dispose()); materials.forEach(material => material.dispose());
+          ktx2.dispose(); renderer.dispose(); root.dataset.rendererState = 'disposed';
         };
-
-        resize();
-        applyProgress(0);
-        renderer.render(scene, camera);
-        visual.classList.add("is-ready");
-        status.textContent = "Interactive scene ready";
-        syncPlayback();
-        ScrollTrigger.refresh();
-      } catch (error) {
-        status.textContent = "3D is unavailable. Showing the static story.";
-        visual.classList.remove("is-ready");
-        if (cleanup) { cleanup(); cleanup = null; }
-        console.warn("Static 3D fallback:", error.message);
+        resize(); applyProgress(0); renderer.render(scene,camera);
+        visual.classList.add('is-ready'); visual.dataset.ready = 'true'; root.dataset.rendererState = 'ready';
+        status.textContent = `Interactive GLB ready · ${quality.tier} quality · ${renderer.info.render.triangles} triangles`;
+        markExperience('experience:interactive');
+        scheduler.request(); ScrollTrigger.refresh();
+      } catch(error) {
+        if (own !== generation) return;
+        root.dataset.rendererState = 'failed'; root.dataset.assetError = 'true';
+        visual.classList.remove('is-ready');
+        status.textContent = '3D or an asset is unavailable. The static chapter story remains.';
+        retryButton.hidden = false;
+        if (cleanup) { const dispose = cleanup; cleanup = null; dispose(); }
+        console.warn('Static 3D fallback:',error);
       }
     }
-
-    function disableEnhancement() {
-      generation++;
-      if (cleanup) { cleanup(); cleanup = null; }
-      visual.classList.remove("is-ready");
-      status.textContent = motion.matches ? "Reduced-motion poster and complete HTML story" : "Static opening frame";
+    function goTo(index) {
+      const target = chapters[clamp(index,0,3)];
+      target.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+      history.replaceState(null,'',`#${target.id}`);
     }
-
-    toggle.addEventListener("click", () => {
-      staticMode = !staticMode;
-      syncToggle();
-      if (staticMode) disableEnhancement();
-      else enhance();
+    root.querySelectorAll('[data-previous]').forEach(button => button.addEventListener('click',() => goTo(active-1)));
+    root.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click',() => goTo(active+1)));
+    staticButton.addEventListener('click',() => {
+      const next = !staticMode; setStatic(next,next ? 'Static chapter posters selected.' : 'Preparing the interactive scene');
+      if (next) disposeScene(); else enhance();
     });
-    motion.addEventListener("change", event => {
-      staticMode = event.matches;
-      syncToggle();
-      if (staticMode) disableEnhancement();
-      else enhance();
+    qualityButton.addEventListener('click',() => {
+      if (quality.manual && quality.tier === 'low') quality.useAutomatic();
+      else quality.set('low',{user:true,reason:'visitor'});
+      if (!staticMode) { disposeScene(); enhance(); }
     });
-    window.addEventListener("pagehide", event => { if (!event.persisted) disableEnhancement(); });
-    syncToggle();
+    retryButton.addEventListener('click',() => { staticMode = false; setStatic(false); disposeScene(); enhance(); });
+    reducedMotion.addEventListener('change',event => {
+      quality.syncPreference(); setStatic(event.matches,event.matches ? 'Reduced-motion chapter posters and complete HTML story.' : 'Preparing the interactive scene');
+      if (event.matches) disposeScene(); else enhance();
+    });
+    window.addEventListener('pagehide',event => { if (!event.persisted) disposeScene(); });
+    const requested = location.hash && chapters.findIndex(chapter => chapter.id === location.hash.slice(1));
+    if (requested >= 0) setActive(requested); else setActive(0);
+    setStatic(staticMode,staticMode ? 'Reduced-motion chapter posters and complete HTML story.' : 'Static opening frame');
+    markExperience('experience:usable'); markExperience('experience:poster');
     if (!staticMode) enhance();
   </script>
 </body>

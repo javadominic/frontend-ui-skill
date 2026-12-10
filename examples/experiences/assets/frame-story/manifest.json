@@ -1,0 +1,358 @@
+{
+  "frameCount": 24,
+  "chapterFrames": [
+    0,
+    8,
+    16,
+    23
+  ],
+  "profiles": {
+    "desktop": {
+      "width": 960,
+      "height": 600
+    },
+    "portrait": {
+      "width": 540,
+      "height": 760
+    }
+  },
+  "cacheLimit": 6,
+  "frames": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "file": "desktop/frame-00.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "file": "desktop/frame-01.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "file": "desktop/frame-02.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "file": "desktop/frame-03.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "file": "desktop/frame-04.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "file": "desktop/frame-05.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "file": "desktop/frame-06.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "file": "desktop/frame-07.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "file": "desktop/frame-08.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 9,
+      "file": "desktop/frame-09.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 10,
+      "file": "desktop/frame-10.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 11,
+      "file": "desktop/frame-11.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 12,
+      "file": "desktop/frame-12.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 13,
+      "file": "desktop/frame-13.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 14,
+      "file": "desktop/frame-14.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 15,
+      "file": "desktop/frame-15.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 16,
+      "file": "desktop/frame-16.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 17,
+      "file": "desktop/frame-17.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 18,
+      "file": "desktop/frame-18.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 19,
+      "file": "desktop/frame-19.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 20,
+      "file": "desktop/frame-20.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 21,
+      "file": "desktop/frame-21.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 22,
+      "file": "desktop/frame-22.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "desktop",
+      "index": 23,
+      "file": "desktop/frame-23.webp",
+      "width": 960,
+      "height": 600
+    },
+    {
+      "profile": "portrait",
+      "index": 0,
+      "file": "portrait/frame-00.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 1,
+      "file": "portrait/frame-01.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 2,
+      "file": "portrait/frame-02.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 3,
+      "file": "portrait/frame-03.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 4,
+      "file": "portrait/frame-04.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 5,
+      "file": "portrait/frame-05.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 6,
+      "file": "portrait/frame-06.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 7,
+      "file": "portrait/frame-07.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 8,
+      "file": "portrait/frame-08.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 9,
+      "file": "portrait/frame-09.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 10,
+      "file": "portrait/frame-10.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 11,
+      "file": "portrait/frame-11.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 12,
+      "file": "portrait/frame-12.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 13,
+      "file": "portrait/frame-13.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 14,
+      "file": "portrait/frame-14.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 15,
+      "file": "portrait/frame-15.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 16,
+      "file": "portrait/frame-16.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 17,
+      "file": "portrait/frame-17.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 18,
+      "file": "portrait/frame-18.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 19,
+      "file": "portrait/frame-19.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 20,
+      "file": "portrait/frame-20.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 21,
+      "file": "portrait/frame-21.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 22,
+      "file": "portrait/frame-22.webp",
+      "width": 540,
+      "height": 760
+    },
+    {
+      "profile": "portrait",
+      "index": 23,
+      "file": "portrait/frame-23.webp",
+      "width": 540,
+      "height": 760
+    }
+  ]
+}
