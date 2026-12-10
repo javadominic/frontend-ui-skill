@@ -26,7 +26,7 @@ Run the rows that apply. A dash is not permission to skip a failure path that ex
 Do not use only global percentages when chapters have unequal lengths. Prefer chapter midpoint selectors or known progress markers. A minimal global set is:
 
 ```text
-0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1
+0, 10, 25, 40, 50, 60, 75, 90, 100 (percentages)
 ```
 
 At each checkpoint inspect:
@@ -54,7 +54,7 @@ Run the conventional audit first, then the experience checks:
 
 ```bash
 node scripts/audit-dom.mjs http://localhost:3000 --out ./audit/dom
-node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story --checkpoints 0,0.25,0.5,0.75,1
+node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story --checkpoints 0,25,50,75,100
 node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story-reduced --reduced-motion
 node scripts/audit-experience.mjs http://localhost:3000 --out ./audit/experience --json
 node scripts/audit-motion.mjs http://localhost:3000 --json

@@ -2,10 +2,11 @@
 // audit-webgl.mjs - inventory canvas/WebGL contexts, DPR, events, and fallback evidence.
 //
 //   node audit-webgl.mjs <url-or-file> [--out ./webgl-audit] [--disable-webgl]
-//     [--json] [--fail-on none|issues|errors]
+//     [--simulate-context-loss] [--json] [--fail-on none|issues|errors]
 //
-// --disable-webgl patches canvas getContext before page scripts run. Context loss is observed,
-// never forced. Needs Playwright: npm i -D playwright && npx playwright install chromium
+// --disable-webgl patches canvas getContext before page scripts run. --simulate-context-loss
+// uses WEBGL_lose_context after the initial inventory so fallback/restoration can be inspected.
+// Needs Playwright: npm i -D playwright && npx playwright install chromium
 
 import { execSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -14,9 +15,9 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2);
-const usage = 'usage: node audit-webgl.mjs <url-or-file> [--out dir] [--disable-webgl] [--json] [--fail-on none|issues|errors]';
+const usage = 'usage: node audit-webgl.mjs <url-or-file> [--out dir] [--disable-webgl] [--simulate-context-loss] [--json] [--fail-on none|issues|errors]';
 const valueOptions = new Set(['--out', '--fail-on']);
-const flagOptions = new Set(['--disable-webgl', '--json', '--help']);
+const flagOptions = new Set(['--disable-webgl', '--simulate-context-loss', '--json', '--help']);
 
 function parseArgs() {
   const parsed = { _: [] };
@@ -52,12 +53,15 @@ const target = options._[0];
 const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(resolve(target)).href;
 const outDir = resolve(options.out || './webgl-audit');
 const disableWebGL = !!options['disable-webgl'];
+const simulateContextLoss = !!options['simulate-context-loss'];
 const failOn = options['fail-on'] || 'none';
 mkdirSync(outDir, { recursive: true });
 const reportPath = resolve(outDir, 'webgl-report.json');
 const report = {
   url,
   disableWebGL,
+  simulateContextLoss,
+  contextLossSimulation: null,
   availability: null,
   canvases: null,
   renderers: null,
@@ -71,7 +75,7 @@ const report = {
     'Instrumentation covers the main frame. Cross-origin frames, workers, and OffscreenCanvas objects created inside workers are not inventoried.',
     'Fallback candidates are DOM heuristics; canvas pixels, remote images, and rendered 3D content are not judged for visual equivalence.',
     'Canvas fallback text and noscript content are recorded separately because they may not be displayed when WebGL alone fails.',
-    'No WEBGL_lose_context operation is forced; event arrays contain only context loss/restoration emitted by the page or browser.',
+    'Context loss is forced only with --simulate-context-loss. Without restoration, a visible static fallback can be a valid result rather than a defect.',
   ],
 };
 
