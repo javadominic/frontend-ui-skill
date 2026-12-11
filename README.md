@@ -374,6 +374,6 @@ Add a reproducible fixture for a missed slop pattern, a good design wrongly flag
 
 ## Credits and license
 
-The reference models, textures, posters, and sequence frames are generated for this repository. Three.js, GSAP, Meshopt, Basis, and other dependencies retain their authors, licenses, notices, and terms; see `THIRD_PARTY_NOTICES.md`, `examples/experiences/vendor/`, and `references/experiences/resources.md`.
-
-Add the repository’s overall license and any additional credits before publishing. External resources retain their own authors, notices, and terms.
+- **Repository assets:** The reference 3D models, textures, posters, and sequence frames are generated for this repository (see [`examples/experiences/assets/ASSET-LICENSE.md`](examples/experiences/assets/ASSET-LICENSE.md)).
+- **Third-party libraries:** Three.js, GSAP, Meshopt, Basis Universal, and other dependencies retain their respective authors, licenses, notices, and terms (see [`examples/experiences/vendor/`](examples/experiences/vendor/) and [`references/experiences/resources.md`](references/experiences/resources.md)).
+- **Skill credits:** Parts of [`skills/landing-page-design/SKILL.md`](skills/landing-page-design/SKILL.md) were adapted from [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT License) with contributions from [@allen-baler](https://github.com/allen-baler).
