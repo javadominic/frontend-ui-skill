@@ -1,134 +1,287 @@
 # Frontend UI skill
 
-A skill for AI coding assistants that stops generated interfaces from looking generated—and now gives them a disciplined way to become immersive. It covers conventional UI craft plus 3D product stories, continuous scroll-driven worlds, cinematic media, micro-interactions and experience verification.
+A skill for AI coding assistants that designs, redesigns, reviews, and cleans up web interfaces without making them look generated. It covers conventional UI craft and complete immersive experiences: narrative architecture, GSAP scroll stories, optimized Three.js and React Three Fiber scenes, continuous canvas worlds, bounded frame sequences, rich micro-interactions, and an advanced material configurator.
 
-Built for web frontends: HTML, React, Next.js, Tailwind, GSAP, Motion, Three.js/R3F, OGL, Canvas and related tools. Includes defaults for Indian-market client sites, which can be ignored for other markets.
+Built for HTML, React, Next.js, Tailwind, GSAP, Motion, Three.js/R3F, OGL, Canvas, WebGL, and progressive WebGPU enhancement. It includes defaults for Indian-market client sites, which can be ignored for other markets.
 
-## What it does
+## What is new in this update
 
-- **Four modes:** audit, fix, generate and Experience. Experience mode adds narrative architecture, shared runtime ownership, adaptive fallbacks and temporal testing.
-- **Two design profiles:** quiet, consistent interface chrome plus an approved immersive scene profile for narrative colour, materials, shaders, ambient motion and physics.
-- **Scope lock:** change only the chosen area in a scoped fix, inherit the page's tokens first and check neighbouring seams afterwards.
-- **Nine ordered passes:** copy, spacing, colour, type, icons, layout, components, visual system and motion.
-- **Experience blueprint:** primary input, narrative arc, signature transformation, mobile interpretation, reduced-motion storyboard, low-power path, skip/exit and asset budgets.
-- **One continuous runtime:** one authoritative progress source, chapter state, renderer lifecycle and cleanup owner for continuous scenes. Independent UI sections can still use different libraries.
-- **Source and rendered audits:** conventional slop/quality checks plus forward/backward story checkpoints, reduced-motion comparison, WebGL failure/context loss and performance evidence.
-- **Reference implementations:** cinematic DOM story, scroll-driven 3D product, continuous canvas world and interaction-language lab.
-- **External-resource workflow:** adapt selected prompts, components and templates from curated catalogs without skipping license, provenance, accessibility or performance review.
-- **Hard rules:** no invented proof, important content remains semantic HTML, reduced motion is designed, persistent motion can be paused and content/theme live in config.
+The immersive roadmap has moved from documentation-only guidance into working, tested references and reproducible tooling:
 
-## Install
+- **Production-like Three.js reference:** real GLB delivery, Meshopt geometry compression, KTX2/UASTC textures, local decoders, chapter posters, adaptive quality, and bounded context recovery.
+- **React Three Fiber implementation:** the same optimized asset and narrative architecture using React, refs, demand rendering, lazy renderer loading, and explicit mount/unmount cleanup.
+- **Frame-sequence reference:** 24 desktop and 24 portrait WebP frames, responsive compositions, a six-image decoded-cache limit, prefetch, nearest-frame fallback, and static chapter stills.
+- **Continuous-world upgrade:** a real scene configuration and poster asset controller, automatic quality tiers, chapter history, static fallbacks, and teardown instrumentation.
+- **Advanced material lab:** shader/node-material transitions, spring drag, scroll-velocity response, local personalization, opt-in spatial audio, View Transitions, and WebGPU/WebGL renderer selection in one coherent configurator.
+- **Reproducible local runtime:** pinned npm dependencies, locally vendored Three.js/GSAP modules, local Basis/Meshopt decoders, and no runtime CDN dependency for the updated references.
+- **Executable validation:** Playwright scenarios for normal motion, reduced motion, mobile/touch, reverse scrolling, deep links, history, resize, refresh, blocked assets, unavailable WebGL, context loss, repeated remounts, and quality changes.
+- **Checked-in evidence:** JSON browser reports and selected checkpoint captures under `validation/`.
 
-**Claude Code:** copy this folder into `~/.claude/skills/frontend-ui-skill/` (all projects) or `.claude/skills/frontend-ui-skill/` inside a project.
+## Core capabilities
 
-**Claude.ai:** upload the packaged `.skill` file in skills settings.
+| Area | Current implementation |
+|---|---|
+| Interface cleanup | Nine ordered passes covering copy, spacing, colour, type, icons, layout, components, visual system, and motion |
+| Working modes | Audit, Fix, Generate, and Experience |
+| Scope safety | Page, area, or component scope; inherited tokens; neighbouring seam checks; no unapproved restructuring |
+| Design profiles | Quiet interface chrome plus a separate immersive profile for scene colour, materials, light, shaders, ambience, and physics |
+| Experience planning | Blueprint, narrative arc, chapter beats, primary input, signature transformation, mobile interpretation, fallbacks, conversion path, and budgets |
+| Runtime architecture | One authoritative progress source, chapter state, renderer lifecycle, asset controller, quality controller, and explicit cleanup ownership |
+| Accessibility | Semantic HTML outside canvas, skip/chapter controls, input parity, reduced-motion storyboards, pause/mute controls, and readable static outcomes |
+| Performance | Progressive enhancement, local optimized assets, adaptive DPR, demand rendering, bounded image caches, off-screen pausing, and lab measurements |
+| Verification | Source and rendered audits plus forward/backward, responsive, preference, navigation, failure, lifecycle, and quality-change scenarios |
 
-**Other agents that read `SKILL.md` folders:** place the folder where that tool looks for skills. Source scripts need Node.js 18 or newer; rendered experience audits also need Playwright.
+## Install the skill
 
-## Use it
+### Claude Code
+
+Copy this folder into either:
+
+- `~/.claude/skills/frontend-ui-skill/` for all projects, or
+- `.claude/skills/frontend-ui-skill/` inside one project.
+
+The final file must be `~/.claude/skills/frontend-ui-skill/SKILL.md` or the equivalent project path. Avoid creating an extra nested repository folder.
+
+### Claude.ai
+
+Create a ZIP containing the `frontend-ui-skill` folder with `SKILL.md` inside, then upload it in Skills settings. Skills that execute code require code execution to be enabled. See the [current Claude Skills instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+### Other agents
+
+Place the folder wherever the tool discovers `SKILL.md` skills. Reading the skill does not require the reference app toolchain. Running the new build, asset, and browser-validation commands requires Node.js **22.12 or newer**.
+
+## Run the reference project
+
+```bash
+npm ci
+npx playwright install chromium
+npm run build
+npm run serve
+```
+
+Open:
+
+- Experience gallery: `http://localhost:8080/examples/experiences/`
+- R3F production build: `http://localhost:8080/examples/r3f-product/dist/`
+
+The updated no-build examples use locally vendored libraries. Network access is not required after `npm ci` and the Playwright browser installation.
+
+For R3F development instead of the production build:
+
+```bash
+npm run dev:r3f
+```
+
+## Use the skill
 
 Ask in plain words:
 
 - `Audit the hero on my landing page. Don't change anything.`
 - `Fix only the dashboard. Keep the rest of the page as it is.`
 - `Build a pricing section for a small Pune phone repair shop.`
-- `Create a 3D scroll-driven product story with a lightweight mobile version.`
-- `Redesign this portfolio as a continuous cinematic world, but keep the project proof and contact path.`
-- `Use this React Bits component as a starting point, then adapt it to our tokens and check reduced motion.`
+- `Create a 3D scroll-driven product story with an optimized GLB and static chapter frames.`
+- `Redesign this portfolio as one continuous cinematic world, but preserve the project proof and contact path.`
+- `Build the same product story in Three.js and React Three Fiber without updating React state every frame.`
+- `Add a lightweight frame-sequence alternative for mobile and reduced motion.`
+- `Create an interruptible material configurator with optional sound and a WebGL fallback.`
 - `This looks AI-generated. Clean it up.`
 
-For a large experiential build, the first deliverable is the experience blueprint and runtime plan, not a stack of animation libraries.
+For a large experiential build, the first deliverable is the experience blueprint and runtime plan—not a stack of animation libraries. Existing facts, proof, conversion paths, and section order remain protected unless narrative restructuring is explicitly approved.
 
-## Experience modules
+## Reference implementations
+
+| Reference | What it demonstrates |
+|---|---|
+| `cinematic-product-story.html` | GSAP pinning, scrubbed DOM/SVG chapters, reading holds, chapter navigation, deep links, browser history, responsive teardown, and static reading |
+| `scroll-driven-3d-product.html` | Three.js, optimized GLB, Meshopt/KTX2 decoding, camera keyframes, portrait reframing, demand rendering, adaptive quality, context recovery, and full resource disposal |
+| `continuous-immersive-world.html` | Persistent Canvas 2D, one progress owner, configuration/poster loading, chapter prefetch, automatic quality, pause, history, and static chapter posters |
+| `frame-sequence-story.html` | Responsive WebP sequences, six-frame decoded cache, nearby-frame prefetch, nearest-frame fallback, portrait compositions, and exact reduced-motion stills |
+| `micro-interactions.html` | Bounded pointer response, hover/focus parity, native swipe with buttons, interruptible press-and-hold, and keyboard operation |
+| `advanced-material-lab.html` | TSL/node-material transitions, spring rotation, scroll velocity, saved configuration/reset, opt-in spatial audio, View Transitions, and WebGPU/WebGL selection |
+| `examples/r3f-product/` | React Three Fiber with a static HTML baseline, lazy renderer chunk, refs for frame values, demand rendering, adaptive quality, error boundaries, and remount cleanup |
+| `security-section.html` | Conventional section rebuild for comparison with the experiential references |
+
+These are architectural references with fictional content and original procedural assets—not award-site templates to reskin or proof of production frame rate on every device.
+
+## Shared runtime
+
+`examples/experiences/shared/runtime.js` provides small native ES modules for:
+
+- Normalized progress and chapter selection
+- Demand-frame scheduling and stop/dispose behavior
+- Visibility and off-screen lifecycle
+- Automatic/manual quality tiers with sustained-frame sampling and cooldown
+- Bounded asynchronous frame decoding and bitmap eviction
+- Chapter-link state and experience performance marks
+
+The Three.js and R3F scenes keep frame values in mutable objects or refs. React state is reserved for discrete changes such as active chapter, quality, loading, failure, and static mode.
+
+## Asset pipeline
+
+Checked-in assets are original and procedurally generated; no external model, photograph, texture, or client identity is used.
+
+### Current delivered assets
+
+- Aster source GLB: **22,648 bytes**
+- Optimized Aster GLB: **10,440 bytes**, approximately **53.9% smaller**
+- Geometry: **480 triangles**
+- Textures: **one KTX2/UASTC texture with mipmaps**
+- Geometry extension: `EXT_meshopt_compression`
+- Texture extension: `KHR_texture_basisu`
+- Morrow sequence: **24 desktop + 24 portrait WebP frames**
+- Aster: four chapter posters
+- River Common: four chapter posters plus scene configuration
+
+Exact hashes, byte counts, node names, texture details, and provenance live in:
+
+```text
+examples/experiences/assets/models/manifest.json
+examples/experiences/assets/frame-story/manifest.json
+examples/experiences/assets/world-manifest.json
+examples/experiences/assets/ASSET-LICENSE.md
+```
+
+### Regenerate and verify
+
+```bash
+# Regenerate source GLB, chapter posters, and responsive frame sequences
+node scripts/generate-experience-assets.mjs
+
+# Apply KTX2/UASTC and Meshopt compression
+npm run assets:optimize
+
+# Or run generation and optimization together
+npm run assets:generate
+
+# Verify hashes, extensions, KTX2 payloads, frame counts, dimensions, and decoders
+npm run assets:verify
+```
+
+The pipeline uses the local `ktx2-encoder` WebAssembly encoder; Blender and a global `toktx` installation are not required.
+
+## Local runtime dependencies
+
+The static references use pinned, locally vendored modules and decoder assets:
+
+```bash
+# Rebuild local browser modules and copy decoder/license files
+npm run vendor
+
+# Check that vendored files match package-lock dependencies
+npm run vendor:check
+```
+
+`examples/experiences/vendor/manifest.json` records versions and SHA-256 hashes. Third-party notices are retained in the vendor directory and `THIRD_PARTY_NOTICES.md`.
+
+## Scripts and audits
+
+Run commands from the repository root or use the equivalent installed-skill script path.
+
+### Source and conventional checks
+
+```bash
+# Static source candidates; no Playwright required
+node scripts/slop-scan.mjs src/ --fail-on high
+
+# Conventional DOM audit and screenshots
+node scripts/audit-dom.mjs http://localhost:8080 --selector "#dashboard" --out ./audit/dom
+
+# Generate an OKLCH colour ramp
+node scripts/ramp.mjs --name graphite --hue 260 --chroma 0.006
+```
+
+`slop-scan.mjs` and `ramp.mjs` are dependency-free. All rendered audit/capture tools require Playwright Chromium.
+
+### Experience checks
+
+```bash
+# Temporal viewport screenshots and metadata
+node scripts/capture-story.mjs http://localhost:8080/examples/experiences/frame-sequence-story.html \
+  --out ./audit/story --widths 375,1440 --checkpoints 0,25,50,75,100
+
+node scripts/capture-story.mjs http://localhost:8080/examples/experiences/frame-sequence-story.html \
+  --out ./audit/story-reduced --reduced-motion
+
+# Forward/backward scroll and DOM heuristics
+node scripts/audit-experience.mjs http://localhost:8080/examples/experiences/continuous-immersive-world.html \
+  --out ./audit/experience --json
+
+# Normal versus reduced-motion CSS/WAAPI evidence
+node scripts/audit-motion.mjs http://localhost:8080/examples/experiences/micro-interactions.html --json
+
+# Canvas/WebGL inventory, unavailable WebGL, and context loss
+node scripts/audit-webgl.mjs http://localhost:8080/examples/experiences/scroll-driven-3d-product.html --json
+node scripts/audit-webgl.mjs http://localhost:8080/examples/experiences/scroll-driven-3d-product.html --disable-webgl --json
+node scripts/audit-webgl.mjs http://localhost:8080/examples/experiences/scroll-driven-3d-product.html --simulate-context-loss --json
+
+# Assets, long tasks, synthetic interaction, and lab frame intervals
+node scripts/audit-performance.mjs http://localhost:8080/examples/r3f-product/dist/ --json
+```
+
+Every script supports `--help`. `slop-scan.mjs` defaults to `--fail-on high`. The experience, motion, WebGL, and performance audits default to `--fail-on none` for findings, while fatal errors still fail. `audit-dom.mjs` has no `--fail-on` option.
+
+A scan hit is a candidate, not a verdict. Read the source line and rendered state before changing it.
+
+## Reproducible browser validation
+
+```bash
+# Build the R3F reference
+npm run build
+
+# Run the complete Chromium scenario suite
+npm run test:chromium
+
+# Run the cross-example smoke/asset audit and write selected captures
+npm run audit:examples
+
+# Run the complete repository validation pipeline
+npm run validate
+```
+
+The Playwright suite currently defines **34 scenarios** covering:
+
+- Seven reference implementations at forward and reverse scroll checkpoints
+- Mobile/touch viewports and reduced-motion interpretations
+- Frame-cache bounds and blocked sequence images
+- Failed scene configuration and failed GLB requests
+- Unavailable WebGL and simulated context loss
+- Deep links, browser back/forward, responsive resize, and refresh
+- Local configuration persistence/reset and opt-in audio state
+- Keyboard focus parity and interruptible hold behavior
+- Automatic/manual quality changes without story-DOM loss
+- Repeated R3F renderer restart and cleanup
+
+Latest machine-readable results are stored in:
+
+```text
+validation/reports/playwright-results.json
+validation/reports/example-smoke.json
+validation/contact-sheets/
+validation/README.md
+```
+
+Validation is **Chromium lab coverage**, not physical-device, screen-reader, field-INP, or real-client certification. The advanced lab’s WebGL path is exercised; WebGPU is reported separately and is not claimed as visually validated unless the active backend is explicitly recorded as WebGPU.
+
+## Experience documentation
 
 `references/experiences/` contains:
 
 | File | Purpose |
 |---|---|
-| `narrative.md` | Experience mode, interface/immersive profiles, blueprint and story beats |
-| `architecture.md` | Progress ownership, scene/DOM synchronization, lifecycle, navigation and cleanup |
-| `scroll-stories.md` | Scene compositions, GSAP lifecycle, pinning, mobile re-composition and native CSS timelines |
-| `3d-scenes.md` | Scene art direction, GLB/KTX2 pipeline, camera progress, R3F rules, failure and WebGPU enhancement |
-| `shaders-and-canvas.md` | OGL/Pixi/raw canvas integration, shader discipline, fallbacks and disposal |
-| `media-and-frame-sequences.md` | Pre-rendered cinematic sequences, decoded-memory budgets and video-scrubbing cautions |
-| `micro-interactions.md` | Motion layers, pointer/focus/touch parity, springs, gestures and interruption |
-| `sound.md` | Explicit opt-in, reactive audio, mute/visibility behavior and transcripts |
-| `loading-and-transitions.md` | Honest progress, poster continuity, scene/route transitions and failure states |
-| `adaptive-quality.md` | Asset/frame/GPU budgets, quality tiers, render scheduling and measurement conditions |
-| `accessibility.md` | Semantic equivalents, story controls, input parity, focus, scene contrast and static storyboards |
-| `verification.md` | Temporal evidence, forward/backward testing, failure injection and report format |
-| `resources.md` | Curated external resources, selection, licensing, provenance and adaptation gates |
-
-## Component and template resources
-
-The resource module currently covers:
-
-- [SceneAI](https://sceneai.art) for prompt and art-direction starting points
-- [21st.dev](https://21st.dev) for React/Tailwind/shadcn components and templates
-- [Uiverse](https://uiverse.io) for small community UI elements
-- [React Bits](https://reactbits.dev) for animated React source and micro-interactions
-- [SMARTDUKE Studio](https://smartduke.studio) for GSAP/Three.js/Canvas motion templates
-- [Footer Design](https://www.footer.design) and [Navbar Gallery](https://www.navbar.gallery) for structural inspiration
-
-Use one primary template and at most one supporting interaction reference. Record the exact item and license, inspect the installed diff, adapt it to the project's tokens and runtime, then run the same audits as new code. Galleries are inspiration, not source-code licenses.
-
-## Scripts
-
-Static and conventional rendered checks:
-
-```bash
-# Source scan (no dependencies)
-node scripts/slop-scan.mjs src/ --fail-on high
-
-# Conventional DOM audit and screenshots
-npm i -D playwright && npx playwright install chromium
-node scripts/audit-dom.mjs http://localhost:3000 --selector "#dashboard" --out ./audit/dom
-
-# Generate a neutral or accent colour ramp
-node scripts/ramp.mjs --name graphite --hue 260 --chroma 0.006
-```
-
-Experience checks (checkpoints are percentages from 0 to 100):
-
-```bash
-# Temporal screenshots and metadata
-node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story \
-  --widths 375,1440 --checkpoints 0,25,50,75,100
-node scripts/capture-story.mjs http://localhost:3000 --out ./audit/story-reduced --reduced-motion
-
-# Forward/backward scroll and DOM heuristics
-node scripts/audit-experience.mjs http://localhost:3000 --out ./audit/experience --json
-
-# Normal versus reduced-motion CSS/WAAPI evidence
-node scripts/audit-motion.mjs http://localhost:3000 --json
-
-# Canvas/WebGL inventory, unavailable-WebGL fallback and opt-in context-loss simulation
-node scripts/audit-webgl.mjs http://localhost:3000 --json
-node scripts/audit-webgl.mjs http://localhost:3000 --disable-webgl --json
-node scripts/audit-webgl.mjs http://localhost:3000 --simulate-context-loss --json
-
-# Assets, long tasks, synthetic interaction and lab frame intervals
-node scripts/audit-performance.mjs http://localhost:3000 --json
-```
-
-Every script supports `--help`; audit scripts that support `--fail-on` default to reporting rather than failing. A scan hit is a candidate, not a verdict. Read the line and the rendered state before changing it.
-
-The scripts do **not** prove narrative quality, arbitrary rAF stillness, canvas contrast, real-device GPU performance or field INP. Use recordings/frame strips, keyboard and touch testing, browser performance tools and real devices where possible.
-
-## Reference builds
-
-Serve the repository and open `examples/experiences/index.html`:
-
-```bash
-python3 -m http.server 8080
-```
-
-- `cinematic-product-story.html`: GSAP pinned DOM/SVG chapters and static fallbacks
-- `scroll-driven-3d-product.html`: dynamic Three.js enhancement, camera keyframes and demand rendering
-- `continuous-immersive-world.html`: persistent canvas, shared progress, ambient pause and adaptive quality
-- `micro-interactions.html`: pointer/focus parity, native swipe controls and interruptible hold
-
-The examples use fictional content and procedural visuals. Some load GSAP or Three.js from jsDelivr; their semantic/static baselines remain if the enhancement fails.
+| `narrative.md` | Experience mode, two profiles, blueprint, story beats, input model, and redesign approval |
+| `architecture.md` | Progress ownership, scene/DOM synchronization, assets, navigation, lifecycle, and cleanup |
+| `scroll-stories.md` | Scene compositions, GSAP lifecycle, pinning, mobile re-composition, and native CSS timelines |
+| `3d-scenes.md` | Art direction, GLB/Meshopt/KTX2 pipeline, R3F rules, failure handling, and WebGPU enhancement |
+| `shaders-and-canvas.md` | OGL/Pixi/raw canvas integration, shader discipline, fallbacks, and disposal |
+| `media-and-frame-sequences.md` | Sequence production, decoded-memory budgets, bounded caches, and video-scrubbing cautions |
+| `micro-interactions.md` | Interaction contracts, motion layers, physics, input parity, gestures, and interruption |
+| `sound.md` | Explicit opt-in, reactive audio, visibility/mute behavior, and transcripts |
+| `loading-and-transitions.md` | Honest progress, poster continuity, scene/route transitions, and failure states |
+| `adaptive-quality.md` | Asset/frame/GPU budgets, quality tiers, render scheduling, and measurement conditions |
+| `accessibility.md` | Semantic equivalents, story controls, focus, input parity, contrast, and static storyboards |
+| `verification.md` | Temporal evidence, forward/backward testing, failure injection, and report format |
+| `advanced-patterns.md` | Shared configuration, TSL/WebGPU, springs, velocity, personalization, spatial audio, and View Transitions |
+| `resources.md` | External-resource selection, licensing, provenance, and adaptation gates |
 
 ## Skills
 
@@ -139,51 +292,88 @@ This repo contains multiple skills. Each lives in its own folder under `skills/`
 | *(root)* `SKILL.md` | **Frontend UI** — audit, fix, generate, and build immersive web experiences |
 | `skills/landing-page-design/` | **Landing Page Design** — full system for building high-converting landing pages from scratch |
 
-## Layout
+## Project layout
 
 ```text
-SKILL.md                    modes, profiles, process, passes, hard rules and report format
+SKILL.md                         Skill modes, process, profiles, rules, and report format
+package.json                     Reproducible build, asset, server, and validation commands
+playwright.config.mjs            Chromium test-runner configuration
 references/
-  signs.md                  conventional slop audit list
-  tokens.md                 spacing, radius, type, ramps, UI and scene motion tokens
-  colour.md                 colour systems and states
-  fonts.md                  font choice, loading, scripts and licensing
-  motion.md                 library boundaries, motion layers, UI recipes and reduced motion
-  section-plan.md           section/chapter choices and global consistency
-  layouts.md                conventional layout catalog
-  quality.md                Core Web Vitals, accessibility, responsive and config gates
-  india.md                  Indian-market defaults
-  areas/                    dashboard, hero, skills-proof and pricing-proof
-  experiences/              narrative, runtime, scene, interaction and verification modules
+  signs.md                       Conventional slop audit list
+  tokens.md                      Spacing, type, ramps, UI and scene-motion tokens
+  colour.md                      Colour systems and states
+  fonts.md                       Font choice, loading, scripts, and licensing
+  icons.md                       Interface icon rules
+  motion.md                      Library boundaries, motion layers, and reduced motion
+  section-plan.md                Section/chapter choices and global consistency
+  layouts.md                     Conventional layout catalog
+  quality.md                     Core Web Vitals, accessibility, responsive, and config gates
+  india.md                       Indian-market defaults
+  areas/                         Dashboard, hero, skills-proof, and pricing-proof
+  experiences/                   Narrative, runtime, scene, interaction, and verification modules
 examples/
-  security-section.html     conventional section rebuild
-  experiences/              temporal and interaction reference builds
+  security-section.html          Conventional section rebuild
+  experiences/
+    index.html                   Experience gallery
+    shared/runtime.js            Shared progress, scheduling, quality, visibility, and cache helpers
+    vendor/                      Pinned browser modules and license notices
+    assets/                      Original models, textures, posters, sequences, and decoders
+    cinematic-product-story.html
+    scroll-driven-3d-product.html
+    continuous-immersive-world.html
+    frame-sequence-story.html
+    micro-interactions.html
+    advanced-material-lab.html
+  r3f-product/                   React Three Fiber source and production build
 scripts/
-  slop-scan.mjs             static source candidates
-  audit-dom.mjs             conventional rendered checks
-  audit-experience.mjs      forward/backward scroll checkpoints
-  audit-motion.mjs          reduced-motion comparison
-  audit-webgl.mjs           WebGL/failure/context-loss evidence
-  audit-performance.mjs     asset/long-task/frame-time evidence
-  capture-story.mjs         temporal screenshots and metadata
-  ramp.mjs                  OKLCH colour ramp generator
+  serve.mjs                      Local static server
+  sync-vendor.mjs                Browser-module and decoder synchronization
+  generate-experience-assets.mjs Original GLB/poster/frame generator
+  optimize-experience-assets.mjs Meshopt/KTX2 optimization and asset manifest
+  verify-experience-assets.mjs   Asset integrity and dimension checks
+  audit-examples.mjs             Cross-example Chromium smoke audit and captures
+  slop-scan.mjs                  Static source candidates
+  audit-dom.mjs                  Conventional rendered checks
+  audit-experience.mjs           Forward/backward scroll checkpoints
+  audit-motion.mjs               Reduced-motion comparison
+  audit-webgl.mjs                WebGL/failure/context-loss evidence
+  audit-performance.mjs          Asset/long-task/frame-time evidence
+  capture-story.mjs              Temporal screenshots and metadata
+  ramp.mjs                       OKLCH colour ramp generator
+tests/
+  experience.spec.mjs            Executable browser scenario matrix
+validation/
+  reports/                       Checked-in machine-readable results
+  contact-sheets/                Selected rendered checkpoint captures
 skills/
   landing-page-design/
-    SKILL.md                intake, page structure, layout types, conversion rules, copywriting,
-                            SEO/AEO, plus the full visual system (type, spacing, radius,
-                            backgrounds, hero, icons, motion, states, ship checklist)
+    SKILL.md                     Intake, page structure, layout types, conversion rules, copywriting,
+                                 SEO/AEO, and the full visual system
 ```
 
-## Status
+## Validation limits and project status
 
-Expanded draft. The original scripts were tested on small samples. The new experience scripts have received Node.js syntax and CLI help checks; reference builds and live-browser coverage should be checked in the target environment before relying on them for client work. Library licenses, external-resource terms, font coverage and browser APIs must be verified at the time of use.
+The project now includes working implementations for the original P0–P3 experiential roadmap and an executable Chromium safety net. It does not claim that automated evidence makes every experience good or production-ready for every audience.
 
-A clean scan means no known pattern was found, not that the design or experience is good. Only the owner can judge taste, brand voice and audience fit.
+The following still require deliberate manual or owner review:
+
+- Narrative quality, taste, brand voice, and audience fit
+- Real mid-range Android/iOS performance and thermal behavior
+- Screen-reader and physical keyboard/touch-assistive testing
+- Canvas/shader contrast and cinematic composition at every frame
+- Actual GPU memory, driver-specific behavior, and field INP
+- Physical headphone/speaker quality and comfort
+- WebGPU visual validation when only the WebGL backend is exercised
+- Client content, asset rights, and production-device acceptance
+
+A clean scan means no known pattern was found, not that the design is good. A passing browser scenario means the measured behavior passed under the recorded conditions, not that every browser or device is guaranteed to behave identically.
 
 ## Contributing
 
-Add a screenshot, temporal capture or reproducible fixture for a slop pattern the skill missed, a good design it wrongly flagged, or a lifecycle/fallback case the scripts could not detect.
+Add a reproducible fixture for a missed slop pattern, a good design wrongly flagged, or a lifecycle/fallback case the scripts cannot detect. For experience changes, include the relevant normal/reduced-motion captures, forward/backward scenario, failure path, and performance conditions—not only a static screenshot.
 
 ## Credits and license
 
-Add credits for work this skill draws on and the repository license before publishing. External resources retain their own authors, notices and terms; see `references/experiences/resources.md`.
+The reference models, textures, posters, and sequence frames are generated for this repository. Three.js, GSAP, Meshopt, Basis, and other dependencies retain their authors, licenses, notices, and terms; see `THIRD_PARTY_NOTICES.md`, `examples/experiences/vendor/`, and `references/experiences/resources.md`.
+
+Add the repository’s overall license and any additional credits before publishing. External resources retain their own authors, notices, and terms.

@@ -100,9 +100,11 @@ async function loadChromium() {
 // Starts observers before application code so load-time tasks and resources are included.
 function observePerformance() {
   const state = {
-    supported: { longtask: false, event: false },
+    supported: { longtask: false, event: false, 'largest-contentful-paint': false, 'layout-shift': false },
     longTasks: [],
     eventTiming: [],
+    largestContentfulPaints: [],
+    layoutShifts: [],
     errors: [],
     resourceBufferOverflow: false,
     droppedLongTasks: 0,
@@ -154,6 +156,24 @@ function observePerformance() {
         observer.observe({ type: 'event', buffered: true, durationThreshold: 16 });
         state.observers.push(observer);
       } catch (error) { state.errors.push(`event observer: ${String(error.message || error)}`); state.supported.event = false; }
+    }
+    for (const type of ['largest-contentful-paint', 'layout-shift']) {
+      if (!supported.includes(type)) continue;
+      try {
+        const observer = new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            if (type === 'largest-contentful-paint') {
+              state.supported[type] = true;
+              state.largestContentfulPaints.push({ startTime: entry.startTime, renderTime: entry.renderTime, loadTime: entry.loadTime, size: entry.size, url: entry.url || null, tag: entry.element?.tagName || null });
+            } else {
+              state.supported[type] = true;
+              if (!entry.hadRecentInput) state.layoutShifts.push({ startTime: entry.startTime, value: entry.value });
+            }
+          }
+        });
+        observer.observe({ type, buffered: true });
+        state.observers.push(observer);
+      } catch (error) { state.errors.push(`${type} observer: ${String(error.message || error)}`); }
     }
   }
   Object.defineProperty(globalThis, '__auditPerformance', { value: state, configurable: true });
@@ -240,6 +260,8 @@ function gatherPerformance() {
       supported: state.supported,
       longTasks: state.longTasks,
       eventTiming: state.eventTiming,
+      largestContentfulPaints: state.largestContentfulPaints,
+      layoutShifts: state.layoutShifts,
       errors: state.errors,
       resourceBufferOverflow: state.resourceBufferOverflow,
       droppedLongTasks: state.droppedLongTasks,

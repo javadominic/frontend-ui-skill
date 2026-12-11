@@ -70,7 +70,8 @@ const report = {
   limitations: [
     'document.getAnimations() covers Web Animations, CSS animations, and CSS transitions exposed by the browser.',
     'Computed CSS finds declared animation/transition and smooth-scroll settings, not whether every declaration produces visible movement.',
-    'Arbitrary requestAnimationFrame loops, direct JS style changes, scroll handlers, WebGL/shaders, video, and animated images are not detected.',
+    'rAF callback and direct style-mutation counts are activity candidates, not proof of visible motion or attribution.',
+    'Scroll handlers, WebGL/shader pixels, video, and animated images still require rendered review.',
     'Reduced-motion findings are likely failures, not a requirement to remove all opacity, color, or other non-spatial animation.',
   ],
 };
@@ -269,6 +270,7 @@ try {
       reducedMotion: mode === 'reducedMotion' ? 'reduce' : 'no-preference',
     });
     const page = await context.newPage();
+    await page.addInitScript(instrumentMotion);
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(String(error.message || error).slice(0, 500)));
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -276,6 +278,7 @@ try {
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => report.warnings.push(`${mode}: network idle was not reached within 5 seconds; sampling continued`));
     await page.waitForTimeout(250);
     report[mode] = await page.evaluate(collectMotion, sampleMs);
+    report[mode].activity = await page.evaluate(() => ({ ...globalThis.__auditMotion }));
     report[mode].pageErrors = pageErrors;
     await context.close();
   }
@@ -298,6 +301,14 @@ try {
   for (const item of report.reducedMotion.computedCss.smoothScroll) {
     report.issues.push({ code: 'reduced-motion-smooth-scroll', target: item.target });
   }
+  const reducedActivity = report.reducedMotion.activity;
+  if (reducedActivity?.pending > 0) {
+    report.issues.push({
+      code: 'reduced-motion-raf-pending', count: reducedActivity.pending,
+      callbacks: reducedActivity.callbacks, styleMutations: reducedActivity.styleMutations,
+      heuristic: 'Pending rAF work may be benign scheduling; inspect the renderer before treating it as visible motion.'
+    });
+  }
   report.comparison = {
     normalActive: report.normal.animations.sampled.active,
     reducedActive: report.reducedMotion.animations.sampled.active,
@@ -312,7 +323,7 @@ try {
   fatal = true;
   report.errors.push(String(error.message || error));
 } finally {
-  if (browser) await browser.close().catch(() => {});
+  if (browser) await browser.close().catch(() => { });
 }
 
 report.summary = {
@@ -322,6 +333,8 @@ report.summary = {
   reducedActive: report.comparison ? report.comparison.reducedActive : null,
   normalInfinite: report.comparison ? report.comparison.normalInfinite : null,
   reducedInfinite: report.comparison ? report.comparison.reducedInfinite : null,
+  reducedPendingRaf: report.reducedMotion?.activity?.pending ?? null,
+  reducedStyleMutations: report.reducedMotion?.activity?.styleMutations ?? null,
 };
 writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
@@ -336,7 +349,8 @@ else {
   if (report.issues.length > 12) console.log(`- ... ${report.issues.length - 12} more in the JSON report`);
   for (const error of report.errors) console.error(`error: ${error}`);
   console.log(`Report: ${reportPath}`);
-  console.log('No arbitrary rAF/WebGL/video motion detection is claimed; review those scenes manually.');
+  console.log(`Reduced-motion rAF pending: ${report.summary.reducedPendingRaf ?? '?'}; style mutations sampled: ${report.summary.reducedStyleMutations ?? '?'}.`);
+  console.log('Activity counts are heuristics; WebGL/video motion and visible results still need rendered review.');
 }
 if (fatal) process.exitCode = 2;
 else if (failOn === 'issues' && report.issues.length) process.exitCode = 1;

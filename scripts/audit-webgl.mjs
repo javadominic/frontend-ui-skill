@@ -66,6 +66,8 @@ const report = {
   canvases: null,
   renderers: null,
   contextEvents: [],
+  resources: null,
+  draws: null,
   fallbackEvidence: null,
   issues: [],
   errors: [],
@@ -76,6 +78,7 @@ const report = {
     'Fallback candidates are DOM heuristics; canvas pixels, remote images, and rendered 3D content are not judged for visual equivalence.',
     'Canvas fallback text and noscript content are recorded separately because they may not be displayed when WebGL alone fails.',
     'Context loss is forced only with --simulate-context-loss. Without restoration, a visible static fallback can be a valid result rather than a defect.',
+    'Resource create/delete balances and triangle counts are instrumentation estimates, not actual GPU memory or driver profiling.',
   ],
 };
 
@@ -106,6 +109,8 @@ function instrumentWebGL(disabled) {
     contextRefs: [],
     events: [],
     droppedCalls: 0,
+    resources: {},
+    draws: {},
     nextCanvasId: 1,
     nextContextId: 1,
   };
@@ -137,6 +142,47 @@ function instrumentWebGL(disabled) {
         }));
       });
       // Do not preventDefault: restoration behavior must remain the application's choice.
+    }
+  };
+  const instrumentResources = (context, contextId) => {
+    const resources = state.resources[contextId] = {};
+    const methods = {
+      buffer: ['createBuffer', 'deleteBuffer'], texture: ['createTexture', 'deleteTexture'],
+      program: ['createProgram', 'deleteProgram'], shader: ['createShader', 'deleteShader'],
+      framebuffer: ['createFramebuffer', 'deleteFramebuffer'], renderbuffer: ['createRenderbuffer', 'deleteRenderbuffer'],
+      vertexArray: ['createVertexArray', 'deleteVertexArray']
+    };
+    for (const [type, [create, destroy]] of Object.entries(methods)) {
+      resources[type] = { created: 0, deleted: 0, live: 0 };
+      if (typeof context[create] === 'function') {
+        const original = context[create];
+        context[create] = function (...args) {
+          const value = original.apply(this, args);
+          if (value) { resources[type].created++; resources[type].live++; }
+          return value;
+        };
+      }
+      if (typeof context[destroy] === 'function') {
+        const original = context[destroy];
+        context[destroy] = function (value, ...args) {
+          if (value) { resources[type].deleted++; resources[type].live = Math.max(0, resources[type].live - 1); }
+          return original.call(this, value, ...args);
+        };
+      }
+    }
+    const draws = state.draws[contextId] = { calls: 0, trianglesEstimate: 0 };
+    const triangles = (mode, count) => mode === context.TRIANGLES ? Math.floor(count / 3) :
+      [context.TRIANGLE_STRIP, context.TRIANGLE_FAN].includes(mode) ? Math.max(0, count - 2) : 0;
+    for (const method of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+      if (typeof context[method] !== 'function') continue;
+      const original = context[method];
+      context[method] = function (...args) {
+        draws.calls++;
+        const count = method.startsWith('drawElements') ? args[1] : args[1 + 1];
+        const instances = method.endsWith('Instanced') ? args[args.length - 1] : 1;
+        draws.trianglesEstimate += triangles(args[0], count) * instances;
+        return original.apply(this, args);
+      };
     }
   };
   const wrap = (prototype, offscreen) => {
@@ -181,6 +227,7 @@ function instrumentWebGL(disabled) {
         });
         if (webgl) {
           state.contextRefs.push({ contextId, canvasId, context, source: state.probing ? 'audit-probe' : 'application' });
+          instrumentResources(context, contextId);
           listen(this, canvasId, contextId, offscreen);
         }
       }
@@ -331,6 +378,8 @@ function inspectWebGL() {
     calls: state.calls,
     droppedCalls: state.droppedCalls,
     contexts: state.contexts,
+    resources: state.resources,
+    draws: state.draws,
     events: state.events,
     fallbackEvidence: {
       candidates: fallbackCandidates,
@@ -393,6 +442,8 @@ try {
     callsTruncated: appCalls.length > 500,
   };
   report.contextEvents = result.events;
+  report.resources = Object.fromEntries(appContexts.map(context => [context.contextId, result.resources[context.contextId]]));
+  report.draws = Object.fromEntries(appContexts.map(context => [context.contextId, result.draws[context.contextId]]));
   report.fallbackEvidence = result.fallbackEvidence;
 
   const fallback = result.fallbackEvidence;
@@ -434,6 +485,10 @@ report.summary = {
   webglAvailable: report.availability ? report.availability.webgl.available : null,
   contextLostEvents: report.contextEvents.filter((event) => event.type === 'webglcontextlost').length,
   contextRestoredEvents: report.contextEvents.filter((event) => event.type === 'webglcontextrestored').length,
+  liveResourceObjects: report.resources ? Object.values(report.resources).reduce((total, resources) =>
+    total + Object.values(resources || {}).reduce((sum, resource) => sum + resource.live, 0), 0) : null,
+  drawCalls: report.draws ? Object.values(report.draws).reduce((total, draw) => total + (draw?.calls || 0), 0) : null,
+  estimatedTriangles: report.draws ? Object.values(report.draws).reduce((total, draw) => total + (draw?.trianglesEstimate || 0), 0) : null,
   issues: report.issues.length,
   errors: report.errors.length,
 };
@@ -444,6 +499,7 @@ else {
   console.log(`Canvases: ${report.summary.canvasCount ?? 'not measured'} (${report.summary.visibleCanvasCount ?? '?'} visible); application WebGL contexts: ${report.summary.webglRendererCount ?? 'not measured'}`);
   console.log(`Availability: WebGL2 ${report.summary.webgl2Available ?? 'unknown'}, WebGL ${report.summary.webglAvailable ?? 'unknown'}${disableWebGL ? ' (disabled by audit)' : ''}`);
   console.log(`Context events: ${report.summary.contextLostEvents} lost, ${report.summary.contextRestoredEvents} restored; issues: ${report.issues.length}`);
+  console.log(`Resources live: ${report.summary.liveResourceObjects ?? '?'}; draw calls: ${report.summary.drawCalls ?? '?'}; estimated triangles: ${report.summary.estimatedTriangles ?? '?'}`);
   for (const issue of report.issues) console.log(`- ${issue.code}${issue.element ? `: ${issue.element}` : ''}`);
   for (const error of report.errors) console.error(`error: ${error}`);
   console.log(`Report: ${reportPath}`);
